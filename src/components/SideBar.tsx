@@ -1,0 +1,41 @@
+import { BsTerminal } from "react-icons/bs";
+import { TbHome } from "react-icons/tb";
+import SideBarTab from "./SideBarTab";
+import { RiDashboardLine } from "react-icons/ri";
+import { LuBriefcase } from "react-icons/lu";
+import { LuContact } from "react-icons/lu";
+import { TbMoneybagHeart } from "react-icons/tb";
+import GradientHorizontalLine from "./GradientHorizontalLine";
+import SideBarFetch from "./SideBarFetch";
+
+export default function SideBar() {
+    return (
+        <div className="w-64 h-full border-2 border-[#22c55e]/20 rounded-lg">
+
+            <div className="flex pt-6 pr-8 pb-4 justify-around items-center border-b-2 border-green-800">
+                <BsTerminal  className="text-green-600 text-3xl"/>
+                <div className="font-mono text-green-500">rc@rehan-dev:~$</div>
+            </div>
+
+            
+
+            <div className="p-4 text-xl text-green-500 font-mono">
+                NAVIGATION
+            </div>
+
+            <div className="p-2 flex flex-col gap-4 border-b-2 border-green-800">
+                <SideBarTab icon={TbHome} label="/home" desc="whoami"/>
+                <SideBarTab icon={RiDashboardLine} label="/projects" desc="things I've built"/>
+                <SideBarTab icon={TbMoneybagHeart} label="/skills" desc="what I know"/>
+                <SideBarTab icon={LuBriefcase} label="/experience" desc="my journey"/>
+                <SideBarTab icon={LuContact} label="/contact" desc="mail --init"/>
+            </div>
+
+            
+
+            <SideBarFetch/>
+
+            
+        </div>
+    )
+}
