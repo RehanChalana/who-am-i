@@ -1,13 +1,13 @@
-
-import SideBar from './components/SideBar';
+import { Route, Routes } from "react-router-dom"
+import Home from "./pages/Home"
 
 function App() {
-
   return (
-    <div className='h-screen p-2 bg-black'>
-      <SideBar/>
-    </div>
-       
+    <div>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+      </Routes>
+    </div>  
   )
 }
 
