@@ -1,5 +1,6 @@
 import SideBar from '../components/SideBar'
 import spaceBackground from '../assets/space-background.png'
+import TopBar from '../components/TopBar'
 
 export default function Home() {
     return (
@@ -7,6 +8,7 @@ export default function Home() {
             <SideBar/>
             <div className='flex-1 bg-[url(/assets/space-background.png)] bg-cover bg-center' 
             style={{ backgroundImage: `url(${spaceBackground})` }}>
+                <TopBar/>
             </div>
         </div>
     )
