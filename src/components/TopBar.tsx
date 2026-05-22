@@ -4,6 +4,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { SiLeetcode } from "react-icons/si";
 import TopBarIcon from "./TopBarIcon";
+import { GoDotFill } from "react-icons/go";
 
 const githubUrl = "https://github.com/RehanChalana";
 const linkedInUrl = "https://www.linkedin.com/in/rehan-chalana/";
@@ -13,11 +14,14 @@ const leetcodeUrl = "https://leetcode.com/u/rehan_chalana/";
 export default function TopBar() {
     return (
         <div className="p-4 flex font-mono items-center justify-between">
-            <div className="flex items-center flex-1 border-b-2 py-1 border-green-800">
+            <div className="flex items-center flex-1 py-1">
                 <img src={pfp} className="size-16 rounded-full"></img>
 
                 <div className="px-2">
-                    <div className="text-xl font-semibold text-zinc-300">REHAN CHALANA</div>
+                    <div className="text-xl font-semibold text-zinc-300 flex gap-1 items-center">
+                        <div>REHAN CHALANA</div>
+                        <GoDotFill className="text-green-600"/>
+                    </div>
                     <div className="text-zinc-500 font-semibold">Software Enginner | Open Source Contributor | Linux Administrator</div>
                 </div>
             </div>
@@ -28,7 +32,7 @@ export default function TopBar() {
                 <TopBarIcon url={leetcodeUrl} icon={SiLeetcode} />
                 <TopBarIcon url={mailUrl} icon={IoMdMail}/>
                 
-                <div className="border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-base font-semibold">
+                <div className="ml-6 border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-base font-semibold">
                     IST 10:09 AM
                 </div>
             </div>
