@@ -1,4 +1,4 @@
-import type { IconBaseProps, IconType } from "react-icons";
+import type { IconType } from "react-icons";
 
 type Props = {
     label : string;
