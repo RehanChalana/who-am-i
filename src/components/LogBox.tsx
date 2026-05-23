@@ -2,46 +2,46 @@ import { useEffect, useState, type JSX } from "react";
 import Log from "./Log";
 
 const logs = [
-    <Log type="OK" message="Booting portfolio kernel" />,
-    <Log type="INFO" message="Rehan is on tea break" />,
-    <Log type="OK" message="portfolio modules reloaded" />,
-    <Log type="WARN" message="Rehan is feeling exhausted" />,
-    <Log type="ERROR" message="Rehan is sleeping" />,
-    <Log type="OK" message="Ready for incoming connections" />,
-    <Log type="WARN" message="Tea level critical" />,
-    <Log type="OK" message="Ready Let's code" />,
-    <Log type="INFO" message="All system's are operational" />,
-    <Log type="WARN" message="Rubber duck debugging initiated" />,
-    <Log type="OK" message="Connected to localhost:3000" />,
-    <Log type="INFO" message="Fetching memes from prod" />,
-    <Log type="WARN" message="Keyboard smashing detected" />,
-    <Log type="INFO" message="Synchronizing braincells" />,
-    <Log type="WARN" message="Potential overengineering ahead" />,
-    <Log type="OK" message="Terminal aesthetics optimized" />,
-    <Log type="INFO" message="Rehan.exe running smoothly" />,
-    <Log type="WARN" message="Sleep service unreachable" />,
-    <Log type="INFO" message="Listening for late-night ideas" />,
-    <Log type="OK" message="Bug converted into feature" />,
-    <Log type="INFO" message="Initializing chaos engine" />,
-    <Log type="WARN" message="Git commit becoming emotional" />,
-    <Log type="OK" message="Portfolio reactor online" />,
-    <Log type="INFO" message="Pinging coffee servers" />
+    { type: "OK", message: "Booting portfolio kernel" },
+    { type: "INFO", message: "Rehan is on tea break" },
+    { type: "OK", message: "portfolio modules reloaded" },
+    { type: "WARN", message: "Rehan is feeling exhausted" },
+    { type: "ERROR", message: "Rehan is sleeping" },
+    { type: "OK", message: "Ready for incoming connections" },
+    { type: "WARN", message: "Tea level critical" },
+    { type: "OK", message: "Ready Let's code" },
+    { type: "INFO", message: "All system's are operational" },
+    { type: "WARN", message: "Rubber duck debugging initiated" },
+    { type: "OK", message: "Connected to localhost:3000" },
+    { type: "INFO", message: "Fetching memes from prod" },
+    { type: "WARN", message: "Keyboard smashing detected" },
+    { type: "INFO", message: "Synchronizing braincells" },
+    { type: "WARN", message: "Potential overengineering ahead" },
+    { type: "OK", message: "Terminal aesthetics optimized" },
+    { type: "INFO", message: "Rehan.exe running smoothly" },
+    { type: "WARN", message: "Sleep service unreachable" },
+    { type: "INFO", message: "Listening for late-night ideas" },
+    { type: "OK", message: "Bug converted into feature" },
+    { type: "INFO", message: "Initializing chaos engine" },
+    { type: "WARN", message: "Git commit becoming emotional" },
+    { type: "OK", message: "Portfolio reactor online" },
+    { type: "INFO", message: "Pinging coffee servers" }
 ];
 
 export default function LogBox() {
-    const [activeLogs, setActiveLogs] = useState<JSX.Element[]>([ 
-        <Log type="OK" message="Booting portfolio kernel" />,
-        <Log type="INFO" message="Rehan is on tea break" />,
-        <Log type="OK" message="portfolio modules reloaded" />,
-        <Log type="WARN" message="Rehan is feeling exhausted" />,
-        <Log type="ERROR" message="Rehan is sleeping" />,
-        <Log type="OK" message="Ready for incoming connections" />,
-        <Log type="WARN" message="Tea level critical" />,
-        <Log type="OK" message="Ready Let's code" />,
-        <Log type="INFO" message="All system's are operational" />,
-        <Log type="WARN" message="Rubber duck debugging initiated" />,
-        <Log type="OK" message="Connected to localhost:3000" />,
-        <Log type="INFO" message="Fetching memes from prod" />
+    
+    const time = new Date();
+    const timeFormated = time.getHours() + ":" + time.getMinutes() + ":" + time.getSeconds();
+
+    const [activeLogs, setActiveLogs] = useState<Object[]>([
+        { type: "OK", message: "Booting portfolio kernel", time : timeFormated },
+        { type: "INFO", message: "Rehan is on tea break" , time : timeFormated  },
+        { type: "OK", message: "portfolio modules reloaded", time : timeFormated  },
+        { type: "WARN", message: "Rehan is feeling exhausted", time : timeFormated  },
+        { type: "ERROR", message: "Rehan is sleeping", time : timeFormated  },
+        { type: "OK", message: "Ready for incoming connections", time : timeFormated  },
+        { type: "WARN", message: "Tea level critical", time : timeFormated  },
+        { type: "OK", message: "Ready Let's code", time : timeFormated  },
     ])
 
 
@@ -49,6 +49,10 @@ export default function LogBox() {
         const interval = setInterval(() => {
             const randomLog =
                 logs[Math.floor(Math.random() * logs.length)];
+
+            const time = new Date();
+            const timeFormated = time.getHours() + ":" + time.getMinutes() + ":" + time.getSeconds();
+            randomLog["time"] = timeFormated;
             setActiveLogs((prev) => {
                 const updated = [...prev, randomLog];
 
@@ -67,7 +71,9 @@ export default function LogBox() {
     return (
         <div className="p-4 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg">
             <div className="text-green-600">&gt; logs.txt</div>
-            {activeLogs}
+            {activeLogs.map((log, index) => (
+                <Log time={log["time"]} type={log["type"]} message={log["message"]}/>
+            ))}
         </div>
     )
 }

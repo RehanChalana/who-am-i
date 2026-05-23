@@ -1,13 +1,17 @@
 
 type Props = {
+    time : string,
     type: "INFO" | "OK" | "WARN" | "ERROR",
     message: string
 };
 
-export default function Log({type, message} : Props) {
+
+
+export default function Log({type, message, time} : Props) {
+
     return (
         <div className="flex text-lg font-semibold">
-            <div className="text-zinc-600">[10:09:01]</div>
+            <div className="text-zinc-600">[{time}]</div>
             {
                 type === "WARN" ? (<div className="text-yellow-500">[{type}]</div>)
                 : type == "ERROR" ? (<div className="text-red-500">[{type}]</div>)
