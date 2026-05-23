@@ -56,7 +56,7 @@ export default function LogBox() {
             setActiveLogs((prev) => {
                 const updated = [...prev, randomLog];
 
-                if (updated.length > 12) {
+                if (updated.length > 10) {
                     updated.shift();
                 }
 
@@ -69,7 +69,7 @@ export default function LogBox() {
 
 
     return (
-        <div className="p-4 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg">
+        <div className="p-4 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg flex-1">
             <div className="text-green-600">&gt; logs.txt</div>
             {activeLogs.map((log, index) => (
                 <Log time={log["time"]} type={log["type"]} message={log["message"]}/>
