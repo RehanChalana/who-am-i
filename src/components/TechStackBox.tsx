@@ -30,7 +30,7 @@ export default function TechStackBox() {
         <div className="border-2 border-green-600 p-2 rounded-lg bg-black/60 max-w-lg">
             <div className="text-green-600 mb-2">&gt; ls tech-stack</div>
             <div className="flex flex-wrap gap-2 ">
-                {icons.map((icon, index) => (
+                {icons.map((icon) => (
                     <TechStackIcon name={icon["name"]} caption={icon["caption"]}/>
                 ))}
             </div>

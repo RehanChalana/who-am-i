@@ -4,6 +4,7 @@ import TopBar from '../components/TopBar'
 import IntroBox from '../components/IntroBox'
 import LogBox from '../components/LogBox'
 import TechStackBox from '../components/TechStackBox'
+import GitHubHeatMap from '../components/GitHubHeatMap'
 
 export default function Home() {
     return (
@@ -21,6 +22,7 @@ export default function Home() {
 
                     <div className='flex gap-2 px-2'>
                         <TechStackBox />
+                        <GitHubHeatMap />
                     </div>
                 </div>
 
