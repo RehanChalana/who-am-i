@@ -7,6 +7,10 @@ import { LuContact } from "react-icons/lu";
 import { TbMoneybagHeart } from "react-icons/tb";
 import SideBarFetch from "./SideBarFetch";
 
+type Props = {
+    active : "home" | "projects" | "skills" | "experience" | "contact";
+};
+
 export default function SideBar() {
     return (
         <div className="w-64 h-full border-2 border-[#22c55e]/20 rounded-lg bg-black">
@@ -29,8 +33,6 @@ export default function SideBar() {
                 <SideBarTab icon={LuBriefcase} label="/experience" desc="my journey"/>
                 <SideBarTab icon={LuContact} label="/contact" desc="mail --init"/>
             </div>
-
-            
 
             <SideBarFetch/>
 

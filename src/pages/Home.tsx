@@ -6,25 +6,35 @@ import LogBox from '../components/LogBox'
 import TechStackBox from '../components/TechStackBox'
 import GitHubHeatMap from '../components/GitHubHeatMap'
 import QuoteBox from '../components/QuoteBox'
+import MusicPlayer from '../components/MusicPlayer'
 
 export default function Home() {
     return (
         <div className='h-screen p-2 flex bg-black'>
             <SideBar />
-            <div className='flex-1 bg-[url(/assets/space-background.png)] bg-cover bg-center bg-black'
+            
+            <div className='flex-1 bg-cover bg-center bg-black overflow-auto'
                 style={{ backgroundImage: `url(${spaceBackground})` }}>
-                <TopBar />
+                <div>
+                    <TopBar />
 
-                <div className='flex-col flex gap-2'>
-                    <div className='flex gap-2 px-2 flex-wrap'>
-                        <IntroBox />
-                        <LogBox />
-                    </div>
+                    <div className='flex-col flex gap-2'>
+                        <div className='flex gap-2 px-2 flex-wrap'>
+                            <IntroBox />
+                            <LogBox />
+                            <TechStackBox />
+                            <GitHubHeatMap />
+                            <QuoteBox />
+                        </div>
 
-                    <div className='flex gap-2 px-2'>
-                        <TechStackBox />
-                        <GitHubHeatMap />
-                        <QuoteBox />
+                        {/* <div className='flex gap-2 px-2'>
+                           
+                        </div> */}
+
+                        <div className='px-2'>
+                            <MusicPlayer/>
+                        </div>
+
                     </div>
                 </div>
 
