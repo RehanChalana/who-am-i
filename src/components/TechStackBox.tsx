@@ -27,9 +27,9 @@ const icons = [
 
 export default function TechStackBox() {
     return (
-        <div className="border-2 border-green-600 p-2 rounded-lg bg-black/60 max-w-lg">
-            <div className="text-green-600 mb-2">&gt; ls tech-stack</div>
-            <div className="flex flex-wrap gap-2 ">
+        <div className="border-2 border-green-600 p-2 rounded-lg bg-black/60 max-w-lg font-mono">
+            <div className="text-green-600 mb-2 font-semibold">&gt; ls tech-stack</div>
+            <div className="flex flex-wrap gap-2 pl-4">
                 {icons.map((icon) => (
                     <TechStackIcon name={icon["name"]} caption={icon["caption"]}/>
                 ))}
