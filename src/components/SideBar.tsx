@@ -13,7 +13,7 @@ type Props = {
 
 export default function SideBar() {
     return (
-        <div className="w-64 h-full border-2 border-[#22c55e]/20 rounded-lg bg-black">
+        <div className="w-64 h-full border-2 border-green-900 rounded-lg bg-black hidden xl:block">
 
             <div className="flex pt-6 pr-8 pb-4 justify-around items-center border-b-2 border-green-800">
                 <BsTerminal  className="text-green-600 text-3xl"/>

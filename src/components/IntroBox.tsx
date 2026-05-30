@@ -9,14 +9,14 @@ const downloadResume = () => {
 
 export default function IntroBox() {
     return (
-        <div className="border-2 border-green-600 rounded-lg font-mono flex px-4 bg-black/50 items-center">
+        <div className="border-2 border-green-600 rounded-lg font-mono flex px-4 py-2 bg-black/50 items-center grow">
             <div className="flex flex-col">
                 <div className="text-green-600 text-lg font-semibold">&gt; hey there, I'm</div>
                 <div className="text-zinc-300 mt-2 pl-5 text-5xl font-bold flex">
                     <div>REHAN CHALANA</div>
                     <div className="text-green-600">_</div>
                 </div>
-                <div className="flex px-5 py-2 gap-2 font-semibold text-xl">
+                <div className="flex px-5 py-2 gap-2 font-semibold text-xl flex flex-wrap">
                     <div className="text-green-600">Software Enginner </div>
                     <div className="text-zinc-400">| Open Source Contributor</div>
                 </div>
@@ -38,7 +38,7 @@ export default function IntroBox() {
                 </div>
             </div>
 
-            <img src={astro_computing} className="h-96"/>
+            <img src={astro_computing} className="h-96 hidden lg:block"/>
         </div>
     )
 }

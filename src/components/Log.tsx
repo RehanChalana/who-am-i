@@ -10,7 +10,7 @@ type Props = {
 export default function Log({type, message, time} : Props) {
 
     return (
-        <div className="flex text-lg font-semibold">
+        <div className="flex text-lg font-semibold max-w-[30rem] truncate">
             <div className="text-zinc-600">[{time}]</div>
             {
                 type === "WARN" ? (<div className="text-yellow-500">[{type}]</div>)

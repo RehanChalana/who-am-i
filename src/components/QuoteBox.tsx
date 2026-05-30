@@ -6,7 +6,7 @@ export default function QuoteBox() {
     let randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
 
     return (
-        <div className="border-2 border-green-600 max-w-xl bg-black/60 font-mono font-semibold text-zinc-300 rounded-lg p-4 flex-1">
+        <div className="border-2 border-green-600 bg-black/60 font-mono font-semibold text-zinc-300 rounded-lg p-4 flex-1 min-w-[22rem]">
              <div className="text-green-600 mb-8">&gt; quote_of_the_day</div>
              <div className="flex gap-4 p-4">
                 <div className="text-green-500 text-4xl"><FaQuoteLeft/></div>

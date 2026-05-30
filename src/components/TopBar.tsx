@@ -13,7 +13,7 @@ const leetcodeUrl = "https://leetcode.com/u/rehan_chalana/";
 
 export default function TopBar() {
     return (
-        <div className="p-4 flex font-mono items-center justify-between">
+        <div className="p-4 flex font-mono items-center justify-between ">
             <div className="flex items-center flex-1 py-1">
                 <img src={pfp} className="size-16 rounded-full"></img>
 
@@ -22,11 +22,11 @@ export default function TopBar() {
                         <div>REHAN CHALANA</div>
                         <GoDotFill className="text-green-600"/>
                     </div>
-                    <div className="text-zinc-500 font-semibold">Software Enginner | Open Source Contributor | Linux Administrator</div>
+                    <div className="text-zinc-500 font-semibold hidden xl:block">Software Enginner | Open Source Contributor | Linux Administrator</div>
                 </div>
             </div>
 
-            <div className=" flex p-2 gap-5">
+            <div className=" flex p-2 gap-5 hidden md:flex">
                 <TopBarIcon url={githubUrl} icon={FaGithub}/>
                 <TopBarIcon url={linkedInUrl} icon={FaLinkedin}/>
                 <TopBarIcon url={leetcodeUrl} icon={SiLeetcode} />

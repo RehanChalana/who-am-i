@@ -1,5 +1,5 @@
 import SideBar from '../components/SideBar'
-import spaceBackground from '../assets/space-background.png'
+import spaceBackground from '../assets/space-background1.png'
 import TopBar from '../components/TopBar'
 import IntroBox from '../components/IntroBox'
 import LogBox from '../components/LogBox'
@@ -19,7 +19,7 @@ export default function Home() {
                     <TopBar />
 
                     <div className='flex-col flex gap-2'>
-                        <div className='flex gap-2 px-2 flex-wrap'>
+                        <div className='flex flex-wrap gap-2 px-2'>
                             <IntroBox />
                             <LogBox />
                             <TechStackBox />
