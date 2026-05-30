@@ -7,36 +7,59 @@ import { LuContact } from "react-icons/lu";
 import { TbMoneybagHeart } from "react-icons/tb";
 import SideBarFetch from "./SideBarFetch";
 
-type Props = {
-    active : "home" | "projects" | "skills" | "experience" | "contact";
-};
-
 export default function SideBar() {
     return (
         <div className="w-64 h-full border-2 border-green-900 rounded-lg bg-black hidden xl:block">
 
             <div className="flex pt-6 pr-8 pb-4 justify-around items-center border-b-2 border-green-800">
-                <BsTerminal  className="text-green-600 text-3xl"/>
+                <BsTerminal className="text-green-600 text-3xl" />
                 <div className="font-mono text-green-500">rc@rehan-dev:~$</div>
             </div>
-
-            
 
             <div className="p-4 text-xl text-green-500 font-mono">
                 NAVIGATION
             </div>
 
             <div className="p-2 flex flex-col gap-4 border-b-2 border-green-800">
-                <SideBarTab icon={TbHome} label="/home" desc="whoami"/>
-                <SideBarTab icon={RiDashboardLine} label="/projects" desc="things I've built"/>
-                <SideBarTab icon={TbMoneybagHeart} label="/skills" desc="what I know"/>
-                <SideBarTab icon={LuBriefcase} label="/experience" desc="my journey"/>
-                <SideBarTab icon={LuContact} label="/contact" desc="mail --init"/>
+                <SideBarTab 
+                    icon={TbHome} 
+                    label="/home" 
+                    desc="whoami" 
+                    focus={location.pathname == "/"}
+                    href="/"
+                />
+                <SideBarTab 
+                    icon={RiDashboardLine} 
+                    label="/projects" 
+                    focus={location.pathname == "/projects"} 
+                    desc="things I've built" 
+                    href="/projects"
+                />
+                <SideBarTab 
+                    icon={TbMoneybagHeart} 
+                    label="/skills" 
+                    focus={false} 
+                    desc="what I know" 
+                    href=""
+                />
+                <SideBarTab 
+                    icon={LuBriefcase} 
+                    label="/experience" 
+                    focus={false} 
+                    desc="my journey" 
+                    href=""
+                />
+                <SideBarTab 
+                    icon={LuContact} 
+                    label="/contact" 
+                    focus={false} 
+                    desc="mail --init" 
+                    href=""
+                />
             </div>
+            <SideBarFetch />
 
-            <SideBarFetch/>
 
-            
         </div>
     )
 }
