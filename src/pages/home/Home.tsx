@@ -1,12 +1,12 @@
-import SideBar from '../components/SideBar'
-import spaceBackground from '../assets/space-background1.png'
-import TopBar from '../components/TopBar'
-import IntroBox from '../components/IntroBox'
-import LogBox from '../components/LogBox'
-import TechStackBox from '../components/TechStackBox'
-import GitHubHeatMap from '../components/GitHubHeatMap'
-import QuoteBox from '../components/QuoteBox'
-import MusicPlayer from '../components/MusicPlayer'
+import SideBar from '../../components/SideBar'
+import spaceBackground from '../../assets/space-background1.png'
+import TopBar from '../../components/TopBar'
+import IntroBox from './IntroBox'
+import LogBox from './LogBox'
+import TechStackBox from './TechStackBox'
+import GitHubHeatMap from './GitHubHeatMap'
+import QuoteBox from './QuoteBox'
+import MusicPlayer from './MusicPlayer'
 
 export default function Home() {
     return (

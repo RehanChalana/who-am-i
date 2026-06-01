@@ -1,4 +1,4 @@
-import astro_computing from "../assets/astro-computing-1.png"
+import astro_computing from "../../assets/astro-computing-1.png"
 
 const downloadResume = () => {
     const a = document.createElement("a");

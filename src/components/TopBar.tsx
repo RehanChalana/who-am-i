@@ -3,7 +3,7 @@ import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { SiLeetcode } from "react-icons/si";
-import TopBarIcon from "./TopBarIcon";
+import TopBarIcon from "../pages/home/TopBarIcon";
 import { GoDotFill } from "react-icons/go";
 
 const githubUrl = "https://github.com/RehanChalana";
