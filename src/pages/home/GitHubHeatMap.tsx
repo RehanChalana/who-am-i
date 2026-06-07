@@ -5,7 +5,7 @@ export default function GitHubHeatMap() {
 
     const githubUrl = "https://github.com/RehanChalana";
 
-    const selectLastHalfYear = contributions => {
+    const selectLastHalfYear = (contributions: any[]) => {
         const currentYear = new Date().getFullYear();
         const currentMonth = new Date().getMonth();
         const shownMonths = 6;
