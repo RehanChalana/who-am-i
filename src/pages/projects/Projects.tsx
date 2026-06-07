@@ -118,15 +118,15 @@ export default function projects() {
             <div className='flex-1 bg-cover bg-center bg-black overflow-auto'
                 style={{ backgroundImage: `url(${spaceBackground})` }}>
                 <TopBar />
-                <div className="font-mono px-12 py-4 flex gap-[25rem] items-center">
-                    <div className="text-purple-700 text-6xl font-semibold ml-2">PROJECTS_</div>
-                    <div className="border-2 border-purple-800 max-w-[26rem] p-2 rounded-lg bg-black/50">
-                        <div className="text-purple-600">&gt; cat projects.txt</div>
-                        <div className="text-zinc-300">A collection of systems, applications and experiments built with curistory and lots of &lt;3.</div>
+
+                <div className="font-mono px-12 py-2 flex gap-[25rem] items-center">
+                    <div className="flex flex-col gap-2">
+                        <div className="text-purple-700 text-6xl font-semibold ">PROJECTS_</div>
+                    <div className="text-zinc-300 text-lg">A collection of systems, applications and experiments built with curistory and lots of &lt;3.</div>
                     </div>
                 </div>
 
-                <div className="flex px-12 gap-6 flex-wrap">
+                <div className="px-12 py-2 grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6">
                     {projects.map((proj, key) => (
                         <ProjectCard name={proj.name} shortDesc={proj.shortDesc} longDesc={proj.longDesc}
                         icon={proj.icon} gitHubUrl={proj.gitHubUrl} imgSrc={proj.imgSource} techStack={proj.techStack}
