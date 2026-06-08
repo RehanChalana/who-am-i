@@ -3,7 +3,7 @@ import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { SiLeetcode } from "react-icons/si";
-import TopBarIcon from "../pages/home/TopBarIcon";
+import TopBarIcon from "./TopBarIcon";
 import { GoDotFill } from "react-icons/go";
 import { useEffect, useState } from "react";
 
@@ -46,7 +46,7 @@ export default function TopBar() {
                 <TopBarIcon url={leetcodeUrl} icon={SiLeetcode} />
                 <TopBarIcon url={mailUrl} icon={IoMdMail} />
 
-                <div className="ml-6 border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-base font-semibold">
+                <div className="ml-6 border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-base font-semibold bg-black/50">
                     IST {time.toLocaleTimeString()}
                 </div>
             </div>

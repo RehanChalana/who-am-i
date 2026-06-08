@@ -28,7 +28,7 @@ export default function ProjectCard({ theme, imgSrc, name, shortDesc, longDesc, 
 
     return (
         <div className="group hover:scale-105 transition-all ease-in-out duration-100">
-            <div className={`max-w-[28rem] border-2 font-mono rounded-lg py-2 px-4 flex flex-col justify-between gap-2 bg-black/70 h-full ${themeClasses[theme]}`}>
+            <div className={`w-[28rem] border-2 font-mono rounded-lg py-2 px-4 flex flex-col gap-2 bg-black/70 h-full ${themeClasses[theme]}`}>
                 <div className="flex justify-between items-center">
                     <div className="flex gap-4 items-center">
                         <div className="text-5xl"><Icon /></div>
@@ -56,7 +56,7 @@ export default function ProjectCard({ theme, imgSrc, name, shortDesc, longDesc, 
 
                 <div>
                     <div className="font-semibold">Tech Stack</div>
-                    <div className={`flex flex-wrap gap-2 mt-2 border-b-2 ${themeClasses[theme]} pb-4`}>
+                    <div className={`flex flex-wrap gap-2 mt-2 pb-4`}>
                         {techStack.map((name, key) => (
                             <div className={`border-2 py-1 px-2 text-lg font-semibold font-mono
                         rounded-md ${themeClasses[theme]}`}>
@@ -66,7 +66,7 @@ export default function ProjectCard({ theme, imgSrc, name, shortDesc, longDesc, 
                     </div>
                 </div>
 
-                <div className="flex gap-2 font-semibold items-center justify-between px-2">
+                <div className={`flex gap-2 font-semibold items-center justify-between px-2 mt-auto border-t-2 pt-2 ${themeClasses[theme]}`}>
                     <div>View Project -&gt; </div>
                     <a href={gitHubUrl} className="text-2xl"><FaGithub/></a>
                 </div>

@@ -85,12 +85,11 @@ export default function projects() {
                 "Kafka",
                 "Redis",
                 "Docker",
-                "Kubernetes",
             ],
             gitHubUrl: "",
         },
         {
-            name: "Symbolic PathFinder Solver Portfolio",
+            name: "JPF Solver Portfolio",
             shortDesc: "GSoC 2025 Project",
             longDesc:
                 "Parallel SMT solver execution for Symbolic PathFinder.",
@@ -126,7 +125,7 @@ export default function projects() {
                     </div>
                 </div>
 
-                <div className="px-12 py-2 grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6">
+                <div className="px-12 py-2 grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
                     {projects.map((proj, key) => (
                         <ProjectCard name={proj.name} shortDesc={proj.shortDesc} longDesc={proj.longDesc}
                         icon={proj.icon} gitHubUrl={proj.gitHubUrl} imgSrc={proj.imgSource} techStack={proj.techStack}
