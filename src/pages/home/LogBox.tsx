@@ -29,19 +29,19 @@ const logs = [
 ];
 
 export default function LogBox() {
-    
+
     const time = new Date();
-    const timeFormated = time.getHours() + ":" + time.getMinutes() + ":" + time.getSeconds();
+    const timeFormated = time.toLocaleTimeString().substring(0, 8);
 
     const [activeLogs, setActiveLogs] = useState<Object[]>([
-        { type: "OK", message: "Booting portfolio kernel", time : timeFormated },
-        { type: "INFO", message: "Rehan is on tea break" , time : timeFormated  },
-        { type: "OK", message: "portfolio modules reloaded", time : timeFormated  },
-        { type: "WARN", message: "Rehan is feeling exhausted", time : timeFormated  },
-        { type: "ERROR", message: "Rehan is sleeping", time : timeFormated  },
-        { type: "OK", message: "Ready for incoming connections", time : timeFormated  },
-        { type: "WARN", message: "Tea level critical", time : timeFormated  },
-        { type: "OK", message: "Ready Let's code", time : timeFormated  },
+        { type: "OK", message: "Booting portfolio kernel", time: timeFormated },
+        { type: "INFO", message: "Rehan is on tea break", time: timeFormated },
+        { type: "OK", message: "portfolio modules reloaded", time: timeFormated },
+        { type: "WARN", message: "Rehan is feeling exhausted", time: timeFormated },
+        { type: "ERROR", message: "Rehan is sleeping", time: timeFormated },
+        { type: "OK", message: "Ready for incoming connections", time: timeFormated },
+        { type: "WARN", message: "Tea level critical", time: timeFormated },
+        { type: "OK", message: "Ready Let's code", time: timeFormated },
     ])
 
 
@@ -51,7 +51,7 @@ export default function LogBox() {
                 logs[Math.floor(Math.random() * logs.length)];
 
             const time = new Date();
-            const timeFormated = time.getHours() + ":" + time.getMinutes() + ":" + time.getSeconds();
+            const timeFormated = time.toLocaleTimeString().substring(0, 8);
             randomLog["time"] = timeFormated;
             setActiveLogs((prev) => {
                 const updated = [...prev, randomLog];
@@ -69,11 +69,13 @@ export default function LogBox() {
 
 
     return (
-        <div className="p-4 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg grow">
+        <div className="py-4 pl-2 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg grow">
             <div className="text-green-600">&gt; logs.txt</div>
-            {activeLogs.map((log, index) => (
-                <Log time={log["time"]} type={log["type"]} message={log["message"]}/>
-            ))}
+            <div className="py-2">
+                {activeLogs.map((log, index) => (
+                    <Log time={log["time"]} type={log["type"]} message={log["message"]} />
+                ))}
+            </div>
         </div>
     )
 }
