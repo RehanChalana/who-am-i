@@ -42,6 +42,9 @@ export default function LogBox() {
         { type: "OK", message: "Ready for incoming connections", time: timeFormated },
         { type: "WARN", message: "Tea level critical", time: timeFormated },
         { type: "OK", message: "Ready Let's code", time: timeFormated },
+        { type: "INFO", message: "All system's are operational", time: timeFormated },
+        { type: "WARN", message: "Rubber duck debugging initiated", time: timeFormated },
+        { type: "OK", message: "Connected to localhost:3000", time: timeFormated },
     ])
 
 
@@ -69,11 +72,11 @@ export default function LogBox() {
 
 
     return (
-        <div className="py-4 pl-2 font-mono border-2 border-green-600 bg-black/70 gap-2 rounded-lg grow">
-            <div className="text-green-600">&gt; logs.txt</div>
-            <div className="py-2">
+        <div className="py-4 px-4 font-mono border-2 border-green-600 bg-black/70 rounded-lg min-w-0 overflow-hidden flex flex-col h-full">
+            <div className="text-green-600 font-semibold text-sm lg:text-base mb-2">&gt; logs.txt</div>
+            <div className="flex-1 flex flex-col justify-center gap-0.5">
                 {activeLogs.map((log, index) => (
-                    <Log time={log["time"]} type={log["type"]} message={log["message"]} />
+                    <Log key={index} time={log["time"]} type={log["type"]} message={log["message"]} />
                 ))}
             </div>
         </div>

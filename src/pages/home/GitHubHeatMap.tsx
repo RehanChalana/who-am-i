@@ -24,12 +24,14 @@ export default function GitHubHeatMap() {
 
     return (
 
-        <div className="border-2 border-green-600 bg-black/60 font-mono font-semibold text-zinc-400 rounded-lg p-4 flex-1 min-w-[36rem]">
-            <div className="text-green-600 mb-8">&gt; show-gitthub-contributions</div>
-            <GitHubCalendar username="RehanChalana" blockSize={18} fontSize={16} showWeekdayLabels={true}
-                transformData={selectLastHalfYear} showTotalCount={false}
-            />
-            <a className="cursor-pointer ml-2 hover:text-green-600" href={githubUrl}>github@RehanChalana</a>
+        <div className="border-2 border-green-600 bg-black/60 font-mono font-semibold text-zinc-400 rounded-lg p-4 min-w-0 flex flex-col h-full">
+            <div className="text-green-600 mb-4 text-sm lg:text-base">&gt; show-github-contributions</div>
+            <div className="overflow-x-auto flex-1 flex items-center justify-center">
+                <GitHubCalendar username="RehanChalana" blockSize={16} fontSize={14} showWeekdayLabels={true}
+                    transformData={selectLastHalfYear} showTotalCount={false}
+                />
+            </div>
+            <a className="cursor-pointer mt-4 hover:text-green-600 text-sm lg:text-base" href={githubUrl}>github@RehanChalana</a>
         </div>
     )
 }

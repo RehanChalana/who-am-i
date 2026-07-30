@@ -1,5 +1,6 @@
 import SideBar from "../../components/SideBar";
 import TopBar from "../../components/TopBar";
+import MobileNav from "../../components/MobileNav";
 import spaceBackground from "../../assets/space-background1.png"
 import ProjectCard from "./ProjectCard";
 import { LuBrainCircuit } from "react-icons/lu";
@@ -111,28 +112,32 @@ export default function projects() {
     ];
     
     return (
-        <div className="bg-black h-screen p-2 flex">
-            <SideBar />
+        <div className="bg-black h-screen flex">
+            <div className="hidden lg:block p-2 pr-0">
+                <SideBar />
+            </div>
 
-            <div className='flex-1 bg-cover bg-center bg-black overflow-auto'
+            <div className='flex-1 bg-cover bg-center bg-black overflow-auto pb-20 lg:pb-0'
                 style={{ backgroundImage: `url(${spaceBackground})` }}>
                 <TopBar />
 
-                <div className="font-mono px-12 py-2 flex gap-[25rem] items-center">
+                <div className="font-mono px-4 sm:px-8 lg:px-12 py-2 flex items-center">
                     <div className="flex flex-col gap-2">
-                        <div className="text-purple-700 text-6xl font-semibold ">PROJECTS_</div>
-                    <div className="text-zinc-300 text-lg">A collection of systems, applications and experiments built with curistory and lots of &lt;3.</div>
+                        <div className="text-purple-700 text-3xl sm:text-4xl lg:text-6xl font-semibold">PROJECTS_</div>
+                        <div className="text-zinc-300 text-sm sm:text-base lg:text-lg">A collection of systems, applications and experiments built with curistory and lots of &lt;3.</div>
                     </div>
                 </div>
 
-                <div className="px-12 py-2 grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+                <div className="px-4 sm:px-8 lg:px-12 py-2 grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-4 sm:gap-6">
                     {projects.map((proj, key) => (
-                        <ProjectCard name={proj.name} shortDesc={proj.shortDesc} longDesc={proj.longDesc}
+                        <ProjectCard key={proj.name} name={proj.name} shortDesc={proj.shortDesc} longDesc={proj.longDesc}
                         icon={proj.icon} gitHubUrl={proj.gitHubUrl} imgSrc={proj.imgSource} techStack={proj.techStack}
                         theme={RandomTheme()}/>
                     ))}
                 </div>
             </div>
+
+            <MobileNav />
         </div>
     )
 

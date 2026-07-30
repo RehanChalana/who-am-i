@@ -1,4 +1,3 @@
-
 import { FaQuoteLeft } from "react-icons/fa";
 
 export default function QuoteBox() {
@@ -6,15 +5,16 @@ export default function QuoteBox() {
     let randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
 
     return (
-        <div className="border-2 border-green-600 bg-black/60 font-mono font-semibold text-zinc-300 rounded-lg p-4 flex-1 min-w-[22rem]">
-             <div className="text-green-600 mb-8">&gt; quote_of_the_day</div>
-             <div className="flex gap-4 p-4">
-                <div className="text-green-500 text-4xl"><FaQuoteLeft/></div>
-                <div className="flex flex-col items-center">
-                    <div className="text-xl py-8 px-4">{randomQuote["quote"]}</div>
-                    <div className="text-green-600 text-xl">- {randomQuote["author"]}</div>
+        <div className="border-2 border-green-600 bg-black/60 font-mono font-semibold text-zinc-300 rounded-lg p-4 min-w-0 flex flex-col h-full">
+             <div className="text-green-600 mb-2 text-sm lg:text-base">&gt; quote_of_the_day</div>
+             <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-4">
+                <div className="flex items-start gap-3 sm:gap-5">
+                    <div className="text-green-500 text-3xl sm:text-4xl lg:text-5xl shrink-0 mt-1"><FaQuoteLeft/></div>
+                    <div className="flex flex-col min-w-0">
+                        <div className="text-base sm:text-lg lg:text-2xl leading-relaxed">{randomQuote["quote"]}</div>
+                    </div>
                 </div>
-               
+                <div className="text-green-600 text-sm sm:text-base lg:text-lg mt-4 self-end pr-4">- {randomQuote["author"]}</div>
              </div>
         </div>
     )
@@ -22,204 +22,99 @@ export default function QuoteBox() {
 
 const quotes = [
   {
-    "quote": "Talk is cheap. Show me the code.",
-    "author": "Linus Torvalds"
-  },
-  {
-    "quote": "Programs must be written for people to read, and only incidentally for machines to execute.",
+    "quote": "Programs must be written for people to read, and only incidentally for machines to execute. The craft of programming lies in making the complex comprehensible.",
     "author": "Harold Abelson"
   },
   {
-    "quote": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+    "quote": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. The real challenge is bridging the gap between machine logic and human reasoning.",
     "author": "Martin Fowler"
   },
   {
-    "quote": "First, solve the problem. Then, write the code.",
-    "author": "John Johnson"
-  },
-  {
-    "quote": "Simplicity is prerequisite for reliability.",
-    "author": "Edsger W. Dijkstra"
-  },
-  {
-    "quote": "The science of today is the technology of tomorrow.",
-    "author": "Edward Teller"
-  },
-  {
-    "quote": "Science is a way of thinking much more than it is a body of knowledge.",
-    "author": "Carl Sagan"
-  },
-  {
-    "quote": "Some people don't like change, but you need to embrace change if the alternative is disaster.",
-    "author": "Elon Musk"
-  },
-  {
-    "quote": "Innovation distinguishes between a leader and a follower.",
-    "author": "Steve Jobs"
-  },
-  {
-    "quote": "Stay hungry, stay foolish.",
-    "author": "Steve Jobs"
-  },
-  {
-    "quote": "The important thing is not to stop questioning.",
+    "quote": "Computers are incredibly fast, accurate, and stupid. Humans are incredibly slow, inaccurate, and brilliant. Together they are powerful beyond imagination.",
     "author": "Albert Einstein"
   },
   {
-    "quote": "Life would be tragic if it weren't funny.",
-    "author": "Stephen Hawking"
-  },
-  {
-    "quote": "Computers are incredibly fast, accurate, and stupid. Humans are incredibly slow, inaccurate, and brilliant.",
-    "author": "Albert Einstein"
-  },
-  {
-    "quote": "The function of good software is to make the complex appear simple.",
-    "author": "Grady Booch"
-  },
-  {
-    "quote": "Before software can be reusable it first has to be usable.",
-    "author": "Ralph Johnson"
-  },
-  {
-    "quote": "Code never lies, comments sometimes do.",
-    "author": "Ron Jeffries"
-  },
-  {
-    "quote": "The best way to predict the future is to invent it.",
-    "author": "Alan Kay"
-  },
-  {
-    "quote": "Measuring programming progress by lines of code is like measuring aircraft building progress by weight.",
-    "author": "Bill Gates"
-  },
-  {
-    "quote": "The computer was born to solve problems that did not exist before.",
-    "author": "Bill Gates"
-  },
-  {
-    "quote": "Knowledge is power.",
-    "author": "Francis Bacon"
-  },
-  {
-    "quote": "If debugging is the process of removing software bugs, then programming must be the process of putting them in.",
+    "quote": "If debugging is the process of removing software bugs, then programming must be the process of putting them in. The entire discipline exists in this beautiful contradiction.",
     "author": "Edsger W. Dijkstra"
   },
   {
-    "quote": "Science knows no country, because knowledge belongs to humanity.",
-    "author": "Louis Pasteur"
-  },
-  {
-    "quote": "Research is what I'm doing when I don't know what I'm doing.",
-    "author": "Wernher von Braun"
-  },
-  {
-    "quote": "Software is a great combination between artistry and engineering.",
+    "quote": "Measuring programming progress by lines of code is like measuring aircraft building progress by weight. What matters is not the volume of work, but the elegance of the solution.",
     "author": "Bill Gates"
   },
   {
-    "quote": "The good thing about science is that it's true whether or not you believe in it.",
-    "author": "Neil deGrasse Tyson"
-  },
-  {
-    "quote": "One machine can do the work of fifty ordinary men. No machine can do the work of one extraordinary man.",
+    "quote": "One machine can do the work of fifty ordinary men, but no machine can do the work of one extraordinary man. Creativity remains the last frontier that silicon cannot conquer.",
     "author": "Elbert Hubbard"
   },
   {
-    "quote": "Controlling complexity is the essence of computer programming.",
-    "author": "Brian Kernighan"
-  },
-  {
-    "quote": "The most damaging phrase in the language is: We've always done it this way.",
+    "quote": "The most damaging phrase in the language is: We've always done it this way. Progress in science and engineering demands that we constantly question our assumptions.",
     "author": "Grace Hopper"
   },
   {
-    "quote": "A computer once beat me at chess, but it was no match for me at kick boxing.",
-    "author": "Emo Philips"
-  },
-  {
-    "quote": "Computers are useless. They can only give you answers.",
-    "author": "Pablo Picasso"
-  },
-  {
-    "quote": "The advance of technology is based on making it fit in so that you don't really even notice it.",
-    "author": "Bill Gates"
-  },
-  {
-    "quote": "It has become appallingly obvious that our technology has exceeded our humanity.",
-    "author": "Albert Einstein"
-  },
-  {
-    "quote": "Artificial intelligence is the new electricity.",
-    "author": "Andrew Ng"
-  },
-  {
-    "quote": "The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge.",
-    "author": "Stephen Hawking"
-  },
-  {
-    "quote": "The Internet? Is that thing still around?",
-    "author": "Homer Simpson"
-  },
-  {
-    "quote": "Science is organized knowledge. Wisdom is organized life.",
-    "author": "Immanuel Kant"
-  },
-  {
-    "quote": "Technology is best when it brings people together.",
-    "author": "Matt Mullenweg"
-  },
-  {
-    "quote": "Machine intelligence is the last invention that humanity will ever need to make.",
-    "author": "Nick Bostrom"
-  },
-  {
-    "quote": "Learning never exhausts the mind.",
-    "author": "Leonardo da Vinci"
-  },
-  {
-    "quote": "The true sign of intelligence is not knowledge but imagination.",
-    "author": "Albert Einstein"
-  },
-  {
-    "quote": "Sometimes it pays to stay in bed on Monday, rather than spending the rest of the week debugging Monday’s code.",
+    "quote": "Sometimes it pays to stay in bed on Monday, rather than spending the rest of the week debugging Monday's code. Knowing when not to write code is as important as knowing how.",
     "author": "Dan Salomon"
   },
   {
-    "quote": "Technology like art is a soaring exercise of the human imagination.",
-    "author": "Daniel Bell"
+    "quote": "Science is a way of thinking much more than it is a body of knowledge. It teaches us to question everything, test our assumptions, and embrace uncertainty as a path to understanding.",
+    "author": "Carl Sagan"
   },
   {
-    "quote": "Computing is not about computers anymore. It is about living.",
-    "author": "Nicholas Negroponte"
+    "quote": "The good thing about science is that it's true whether or not you believe in it. The universe doesn't care about our opinions, only about evidence and reproducible results.",
+    "author": "Neil deGrasse Tyson"
   },
   {
-    "quote": "The more I study science, the more I believe in God.",
-    "author": "Isaac Newton"
+    "quote": "We are stuck with technology when what we really want is just stuff that works. The gap between what we build and what we need is where all the interesting engineering happens.",
+    "author": "Douglas Adams"
   },
   {
-    "quote": "Science and everyday life cannot and should not be separated.",
-    "author": "Rosalind Franklin"
+    "quote": "The universe is under no obligation to make sense to you. But the beauty of physics is that we keep trying anyway, and occasionally the equations reveal something breathtaking.",
+    "author": "Neil deGrasse Tyson"
   },
   {
-    "quote": "An algorithm must be seen to be believed.",
-    "author": "Donald Knuth"
+    "quote": "In science, there are no shortcuts to truth. Every theory must be tested, every assumption challenged, and every result reproduced before we can claim to understand anything at all.",
+    "author": "Richard Feynman"
   },
   {
-    "quote": "Premature optimization is the root of all evil.",
-    "author": "Donald Knuth"
+    "quote": "The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom. We build tools of immense power without fully understanding their consequences.",
+    "author": "Isaac Asimov"
   },
   {
-    "quote": "The greatest shortcoming of the human race is our inability to understand the exponential function.",
-    "author": "Albert Bartlett"
+    "quote": "Not only is the universe stranger than we think, it is stranger than we can think. Every discovery in physics opens ten new questions we never thought to ask.",
+    "author": "Werner Heisenberg"
   },
   {
-    "quote": "Science is magic that works.",
-    "author": "Kurt Vonnegut"
+    "quote": "The function of good software is to make the complex appear simple. Behind every intuitive interface lies layers of carefully orchestrated abstraction and engineering discipline.",
+    "author": "Grady Booch"
   },
   {
-    "quote": "Everything should be made as simple as possible, but not simpler.",
-    "author": "Albert Einstein"
-  }
+    "quote": "Controlling complexity is the essence of computer programming. The systems we build are limited not by what machines can compute, but by what human minds can comprehend.",
+    "author": "Brian Kernighan"
+  },
+  {
+    "quote": "The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge. In both science and software, the most dangerous bugs are the ones you think you've already fixed.",
+    "author": "Stephen Hawking"
+  },
+  {
+    "quote": "Somewhere, something incredible is waiting to be known. The intersection of curiosity and computation is where the next great discoveries will emerge.",
+    "author": "Carl Sagan"
+  },
+  {
+    "quote": "The advance of technology is based on making it fit in so that you don't really even notice it, so it's part of everyday life. The best engineering is invisible engineering.",
+    "author": "Bill Gates"
+  },
+  {
+    "quote": "The important thing in science is not so much to obtain new facts as to discover new ways of thinking about them. A shift in perspective is worth eighty IQ points.",
+    "author": "William Lawrence Bragg"
+  },
+  {
+    "quote": "Any sufficiently advanced technology is indistinguishable from magic. The role of the engineer is to be the magician who understands the trick behind the illusion.",
+    "author": "Arthur C. Clarke"
+  },
+  {
+    "quote": "Software is a great combination between artistry and engineering. When you finally get a piece of software that works elegantly, it feels like a mathematical proof come to life.",
+    "author": "Bill Gates"
+  },
+  {
+    "quote": "The purpose of computing is insight, not numbers. We build machines not to crunch data faster, but to help us see patterns that the human eye alone could never detect.",
+    "author": "Richard Hamming"
+  },
 ];
-

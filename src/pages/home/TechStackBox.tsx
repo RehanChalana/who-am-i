@@ -3,6 +3,8 @@ import TechStackIcon from "./TechStackIcon";
 
 const icons = [
   { name: "java", caption: "Java" },
+  { name: "c", caption: "C" },
+  { name: "c++", caption: "C++" },
   { name: "go", caption: "Go" },
   { name: "js", caption: "JavaScript" },
   { name: "typescript", caption: "TypeScript" },
@@ -10,6 +12,7 @@ const icons = [
   { name: "css3", caption: "CSS3" },
   { name: "tailwindcss", caption: "Tailwind CSS" },
   { name: "react", caption: "React" },
+  { name: "nextjs2", caption: "Next.js" },
   { name: "nodejs", caption: "Node.js" },
   { name: "spring", caption: "Spring Boot" },
   { name: "aws", caption: "AWS" },
@@ -27,11 +30,11 @@ const icons = [
 
 export default function TechStackBox() {
     return (
-        <div className="border-2 border-green-600 p-2 rounded-lg bg-black/60 font-mono flex-1 min-w-[34rem]">
-            <div className="text-green-600 mb-2 font-semibold">&gt; ls tech-stack</div>
-            <div className="flex flex-wrap gap-2 pl-4">
+        <div className="border-2 border-green-600 p-2 rounded-lg bg-black/60 font-mono min-w-0">
+            <div className="text-green-600 mb-2 font-semibold text-sm lg:text-base">&gt; ls tech-stack</div>
+            <div className="flex flex-wrap gap-2 pl-2 sm:pl-4">
                 {icons.map((icon) => (
-                    <TechStackIcon name={icon["name"]} caption={icon["caption"]}/>
+                    <TechStackIcon key={icon.name} name={icon.name} caption={icon.caption}/>
                 ))}
             </div>
         </div>

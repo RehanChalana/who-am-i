@@ -7,38 +7,62 @@ import TechStackBox from './TechStackBox'
 import GitHubHeatMap from './GitHubHeatMap'
 import QuoteBox from './QuoteBox'
 import MusicPlayer from './MusicPlayer'
+import MobileNav from '../../components/MobileNav'
+import MySystemBox from './MySystemBox'
 
 export default function Home() {
     return (
-        <div className='h-screen p-2 flex bg-black'>
-            <SideBar />
-            
-            <div className='flex-1 bg-cover bg-center bg-black overflow-auto'
-                style={{ backgroundImage: `url(${spaceBackground})` }}>
-                <div>
+        <div className='h-screen flex bg-black'>
+            {/* Desktop sidebar - left */}
+            <div className="hidden lg:block p-2 pr-0">
+                <SideBar />
+            </div>
+
+            {/* Main content area */}
+            <div className='flex-1 flex flex-col min-h-0 min-w-0'>
+                <div
+                    className='flex-1 bg-cover bg-center bg-black overflow-auto pb-20 lg:pb-0'
+                    style={{ backgroundImage: `url(${spaceBackground})` }}
+                >
                     <TopBar />
 
-                    <div className='flex-col flex gap-2'>
-                        <div className='flex flex-wrap gap-2 px-2'>
-                            <IntroBox />
-                            <LogBox />
+                    {/* Dashboard grid - 2 columns x 3 rows on xl */}
+                    {/* Row 1 uses 7/5 split so IntroBox is wider */}
+                    <div className='grid gap-2 px-2 pb-2'>
+
+                        {/* Row 1: Intro (wider) + Logs */}
+                        <div className='grid gap-2 grid-cols-1 xl:grid-cols-12'>
+                            <div className="xl:col-span-7">
+                                <IntroBox />
+                            </div>
+                            <div className="xl:col-span-5">
+                                <LogBox />
+                            </div>
+                        </div>
+
+                        {/* Row 2: TechStack + GitHub (equal) */}
+                        <div className='grid gap-2 grid-cols-1 xl:grid-cols-2'>
                             <TechStackBox />
                             <GitHubHeatMap />
+                        </div>
+
+                        {/* Row 3: MySystem + Quote (equal) */}
+                        <div className='grid gap-2 grid-cols-1 xl:grid-cols-2'>
+                            <MySystemBox />
                             <QuoteBox />
                         </div>
-
-                        {/* <div className='flex gap-2 px-2'>
-                           
-                        </div> */}
-
-                        <div className='px-2'>
-                            <MusicPlayer/>
-                        </div>
-
                     </div>
                 </div>
 
+                {/* Sticky music player footer */}
+                <div className='shrink-0 p-2 bg-black border-t border-green-900/50
+                    mb-16 lg:mb-0'>
+                    <MusicPlayer />
+                </div>
             </div>
+
+            {/* Mobile bottom navigation */}
+            <MobileNav />
         </div>
     )
 }
