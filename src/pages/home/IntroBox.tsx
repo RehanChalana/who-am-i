@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import astro_computing from "../../assets/astro-computing-1.png"
 
 const downloadResume = () => {
@@ -37,14 +38,15 @@ export default function IntroBox() {
                     >
                         &gt; Download Resume
                     </button>
-                    <button
+                    <Link
+                        to="/contact"
                         className="border-2 p-2 rounded-lg border-zinc-600
                         text-xs sm:text-sm lg:text-base
                         hover:text-green-600 hover:border-green-600
                         hover:scale-105 transition-all duration-100 ease-in"
                     >
                         &gt; get in touch
-                    </button>
+                    </Link>
                 </div>
             </div>
 
