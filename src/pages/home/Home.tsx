@@ -21,7 +21,7 @@ export default function Home() {
             {/* Main content area */}
             <div className='flex-1 flex flex-col min-h-0 min-w-0'>
                 <div
-                    className='flex-1 bg-black overflow-auto pb-20 lg:pb-0 bg-space'
+                    className='flex-1 bg-black overflow-auto pb-40 lg:pb-0 bg-space'
                     style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
                 >
                     <TopBar />
@@ -56,7 +56,8 @@ export default function Home() {
 
                 {/* Sticky music player footer */}
                 <div className='shrink-0 p-2 bg-black border-t border-green-900/50
-                    mb-16 lg:mb-0'>
+                    fixed bottom-16 left-0 right-0 z-40
+                    lg:static lg:z-auto'>
                     <MusicPlayer />
                 </div>
             </div>
