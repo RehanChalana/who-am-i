@@ -21,8 +21,8 @@ export default function Home() {
             {/* Main content area */}
             <div className='flex-1 flex flex-col min-h-0 min-w-0'>
                 <div
-                    className='flex-1 bg-cover bg-center bg-black overflow-auto pb-20 lg:pb-0'
-                    style={{ backgroundImage: `url(${spaceBackground})` }}
+                    className='flex-1 bg-black overflow-auto pb-20 lg:pb-0 bg-space'
+                    style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
                 >
                     <TopBar />
 

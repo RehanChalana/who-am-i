@@ -7,21 +7,54 @@ import { LuBrainCircuit } from "react-icons/lu";
 import projectImg1 from "../../assets/project-1.png"
 
 import {
-    FaVideo,
-    FaLock,
     FaBook,
-    FaNetworkWired,
+    FaGamepad,
 } from "react-icons/fa";
 
 import {
     SiSpringboot,
-    SiKubernetes,
-    SiWebrtc,
+    SiIntellijidea,
 } from "react-icons/si";
 
 export default function Projects() {
 
     const projects = [
+        {
+            name: "Octoman",
+            shortDesc: "CHIP-8 Emulator",
+            longDesc:
+                "CHIP-8 emulator in Go implementing the complete virtual machine, including 35 instructions, timers, stack, memory, keyboard input, and graphics rendering with a modular fetch-decode-execute pipeline. 90%+ test coverage and cross-platform binaries.",
+            icon: FaGamepad,
+            imgSource: projectImg1,
+            techStack: ["Go", "Ebiten"],
+            gitHubUrl: "",
+            status: "Live",
+            theme: "green",
+        },
+        {
+            name: "JPF Solver Portfolio",
+            shortDesc: "GSoC 2025 Project",
+            longDesc:
+                "Sequential solver for Symbolic PathFinder enabling coordinated execution of multiple constraint solvers (Z3, CVC3, Choco). Improved SV-COMP reach-safety score from -679 to 438 (+160%) through solver portfolio optimization. 1600+ lines across 5+ PRs.",
+            icon: LuBrainCircuit,
+            imgSource: projectImg1,
+            techStack: ["Java", "Z3", "Java PathFinder", "Multi-threading"],
+            gitHubUrl: "",
+            status: "GSoC 2025",
+            theme: "blue",
+        },
+        {
+            name: "KCL IntelliJ Plugin",
+            shortDesc: "LFX Mentorship / CNCF",
+            longDesc:
+                "Contributed to the open-source KCL IntelliJ Plugin under the Linux Foundation Mentorship Program (CNCF). Integrated LSP4IJ, replacing the proprietary LSP implementation and enabling IntelliJ Community Edition compatibility. Delivered the v0.4.0 release.",
+            icon: SiIntellijidea,
+            imgSource: projectImg1,
+            techStack: ["Java", "IntelliJ Platform", "LSP4IJ", "Gradle"],
+            gitHubUrl: "",
+            status: "Complete",
+            theme: "purple",
+        },
         {
             name: "AniSekai",
             shortDesc: "Anime Streaming Platform",
@@ -46,78 +79,6 @@ export default function Projects() {
             status: "Complete",
             theme: "green",
         },
-        {
-            name: "Encrypted Chat",
-            shortDesc: "End-to-End Encrypted Messaging",
-            longDesc:
-                "Secure real-time messaging application using asymmetric cryptography with RSA key exchange and AES message encryption.",
-            icon: FaLock,
-            imgSource: projectImg1,
-            techStack: ["React", "Spring Boot", "PostgreSQL"],
-            gitHubUrl: "",
-            status: "Complete",
-            theme: "red",
-        },
-        {
-            name: "WebRTC Video Chat",
-            shortDesc: "Real-Time Video Calling",
-            longDesc:
-                "Peer-to-peer video conferencing application with a custom signaling server, screen sharing, and multi-participant room support.",
-            icon: FaVideo,
-            imgSource: projectImg1,
-            techStack: ["React", "WebRTC", "Node.js"],
-            gitHubUrl: "",
-            status: "Live",
-            theme: "blue",
-        },
-        {
-            name: "Packet Sniffer Dashboard",
-            shortDesc: "Network Traffic Analyzer",
-            longDesc:
-                "Real-time packet capture and analysis tool with a live dashboard for monitoring network traffic, protocol breakdown, and anomaly detection.",
-            icon: FaNetworkWired,
-            imgSource: projectImg1,
-            techStack: ["Go", "WebSockets", "Networking"],
-            gitHubUrl: "",
-            status: "In Progress",
-            theme: "green",
-        },
-        {
-            name: "AgileFlow",
-            shortDesc: "Scrum Team Management System",
-            longDesc:
-                "Microservices-based Scrum management platform with sprint planning, backlog management, and real-time team collaboration features.",
-            icon: SiKubernetes,
-            imgSource: projectImg1,
-            techStack: ["Spring Boot", "Kafka", "Redis", "Docker"],
-            gitHubUrl: "",
-            status: "In Progress",
-            theme: "purple",
-        },
-        {
-            name: "JPF Solver Portfolio",
-            shortDesc: "GSoC 2025 Project",
-            longDesc:
-                "Parallel SMT solver execution framework for Symbolic PathFinder, enabling concurrent constraint solving with Z3 and portfolio strategies.",
-            icon: LuBrainCircuit,
-            imgSource: projectImg1,
-            techStack: ["Java", "Z3", "Java PathFinder"],
-            gitHubUrl: "",
-            status: "GSoC 2025",
-            theme: "blue",
-        },
-        {
-            name: "P2P File Transfer",
-            shortDesc: "Browser-Based File Sharing",
-            longDesc:
-                "Serverless peer-to-peer file transfer using WebRTC Data Channels with drag-and-drop UI, progress tracking, and no file size limits.",
-            icon: SiWebrtc,
-            imgSource: projectImg1,
-            techStack: ["React", "WebRTC", "Node.js", "TypeScript"],
-            gitHubUrl: "",
-            status: "Complete",
-            theme: "red",
-        },
     ];
 
     return (
@@ -126,8 +87,8 @@ export default function Projects() {
                 <SideBar />
             </div>
 
-            <div className='flex-1 bg-cover bg-center bg-black overflow-auto pb-20 lg:pb-0'
-                style={{ backgroundImage: `url(${spaceBackground})` }}>
+            <div className='flex-1 bg-black overflow-auto pb-20 lg:pb-0 bg-space'
+                style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}>
                 <TopBar />
 
                 <div className="font-mono px-4 sm:px-8 lg:px-12 py-4">

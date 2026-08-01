@@ -4,7 +4,7 @@ import SideBarTab from "./SideBarTab";
 import { RiDashboardLine } from "react-icons/ri";
 import { LuBriefcase } from "react-icons/lu";
 import { LuContact } from "react-icons/lu";
-import { TbMoneybagHeart } from "react-icons/tb";
+import { TbArticle } from "react-icons/tb";
 import SideBarFetch from "./SideBarFetch";
 
 export default function SideBar() {
@@ -25,40 +25,39 @@ export default function SideBar() {
                     icon={TbHome} 
                     label="/home" 
                     desc="whoami" 
-                    focus={location.pathname == "/"}
+                    focus={location.pathname === "/"}
                     href="/"
                 />
                 <SideBarTab 
                     icon={RiDashboardLine} 
                     label="/projects" 
-                    focus={location.pathname == "/projects"} 
+                    focus={location.pathname === "/projects"} 
                     desc="things I've built" 
                     href="/projects"
                 />
                 <SideBarTab 
-                    icon={TbMoneybagHeart} 
-                    label="/skills" 
-                    focus={false} 
-                    desc="what I know" 
-                    href=""
+                    icon={TbArticle} 
+                    label="/blog" 
+                    focus={location.pathname.startsWith("/blog")} 
+                    desc="cat thoughts.md" 
+                    href="/blog"
                 />
                 <SideBarTab 
                     icon={LuBriefcase} 
                     label="/experience" 
-                    focus={false} 
+                    focus={location.pathname === "/experience"} 
                     desc="my journey" 
-                    href=""
+                    href="/experience"
                 />
                 <SideBarTab 
                     icon={LuContact} 
                     label="/contact" 
-                    focus={false} 
+                    focus={location.pathname === "/contact"} 
                     desc="mail --init" 
-                    href=""
+                    href="/contact"
                 />
             </div>
             <SideBarFetch />
-
 
         </div>
     )

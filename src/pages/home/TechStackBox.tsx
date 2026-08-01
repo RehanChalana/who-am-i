@@ -18,6 +18,7 @@ const icons = [
   { name: "aws", caption: "AWS" },
   { name: "git", caption: "Git" },
   { name: "github", caption: "GitHub" },
+  { name: "gitlab", caption: "GitLab"},
   { name: "docker", caption: "Docker" },
   { name: "bash", caption: "Bash" },
   { name: "linux", caption: "Linux" },

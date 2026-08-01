@@ -1,14 +1,13 @@
-import { TbHome } from "react-icons/tb";
+import { TbHome, TbArticle } from "react-icons/tb";
 import { RiDashboardLine } from "react-icons/ri";
 import { LuBriefcase, LuContact } from "react-icons/lu";
-import { TbMoneybagHeart } from "react-icons/tb";
 
 const navItems = [
     { icon: TbHome, label: "Home", href: "/" },
     { icon: RiDashboardLine, label: "Projects", href: "/projects" },
-    { icon: TbMoneybagHeart, label: "Skills", href: "" },
-    { icon: LuBriefcase, label: "Work", href: "" },
-    { icon: LuContact, label: "Contact", href: "" },
+    { icon: TbArticle, label: "Blog", href: "/blog" },
+    { icon: LuBriefcase, label: "Work", href: "/experience" },
+    { icon: LuContact, label: "Contact", href: "/contact" },
 ];
 
 export default function MobileNav() {
@@ -17,7 +16,9 @@ export default function MobileNav() {
             <div className="flex justify-around items-center h-16 px-2">
                 {navItems.map((item) => {
                     const Icon = item.icon;
-                    const isActive = location.pathname === item.href;
+                    const isActive = item.href === "/"
+                        ? location.pathname === "/"
+                        : item.href !== "" && location.pathname.startsWith(item.href);
                     return (
                         <a
                             key={item.label}
