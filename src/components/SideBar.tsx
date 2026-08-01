@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { BsTerminal } from "react-icons/bs";
 import { TbHome } from "react-icons/tb";
 import SideBarTab from "./SideBarTab";
@@ -8,6 +9,8 @@ import { TbArticle } from "react-icons/tb";
 import SideBarFetch from "./SideBarFetch";
 
 export default function SideBar() {
+    const { pathname } = useLocation();
+
     return (
         <div className="w-64 h-full border-2 border-green-900 rounded-lg bg-black hidden lg:block">
 
@@ -25,34 +28,34 @@ export default function SideBar() {
                     icon={TbHome} 
                     label="/home" 
                     desc="whoami" 
-                    focus={location.pathname === "/"}
+                    focus={pathname === "/"}
                     href="/"
                 />
                 <SideBarTab 
                     icon={RiDashboardLine} 
                     label="/projects" 
-                    focus={location.pathname === "/projects"} 
+                    focus={pathname === "/projects"} 
                     desc="things I've built" 
                     href="/projects"
                 />
                 <SideBarTab 
                     icon={TbArticle} 
                     label="/blog" 
-                    focus={location.pathname.startsWith("/blog")} 
+                    focus={pathname.startsWith("/blog")} 
                     desc="cat thoughts.md" 
                     href="/blog"
                 />
                 <SideBarTab 
                     icon={LuBriefcase} 
                     label="/experience" 
-                    focus={location.pathname === "/experience"} 
+                    focus={pathname === "/experience"} 
                     desc="my journey" 
                     href="/experience"
                 />
                 <SideBarTab 
                     icon={LuContact} 
                     label="/contact" 
-                    focus={location.pathname === "/contact"} 
+                    focus={pathname === "/contact"} 
                     desc="mail --init" 
                     href="/contact"
                 />
