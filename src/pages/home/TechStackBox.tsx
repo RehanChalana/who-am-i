@@ -3,7 +3,6 @@ import TechStackIcon from "./TechStackIcon";
 
 const icons = [
   { name: "java", caption: "Java" },
-  { name: "c", caption: "C" },
   { name: "c++", caption: "C++" },
   { name: "go", caption: "Go" },
   { name: "js", caption: "JavaScript" },

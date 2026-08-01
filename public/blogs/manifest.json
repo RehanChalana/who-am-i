@@ -1,16 +1,9 @@
 [
   {
-    "slug": "why-i-use-linux",
-    "title": "Why I Use Linux as My Daily Driver",
-    "date": "2025-07-20",
-    "tags": ["linux", "open-source", "workflow"],
-    "excerpt": "A deep dive into why I switched to Linux full-time and how it transformed my development workflow."
-  },
-  {
-    "slug": "building-webrtc-from-scratch",
-    "title": "Building a WebRTC Video Chat from Scratch",
-    "date": "2025-07-10",
-    "tags": ["webrtc", "react", "networking"],
-    "excerpt": "Lessons learned while building a peer-to-peer video calling app with custom signaling and STUN/TURN servers."
+    "slug": "GSOC25_theJPFTeam",
+    "title": "Google Summer of Code 2025: Support Portfolio of Solvers in SPF",
+    "date": "2025-09-01",
+    "tags": ["gsoc", "java", "open-source", "symbolic-execution"],
+    "excerpt": "My GSoC 2025 work product submission for the JPF Team — designing a sequential solver for Symbolic PathFinder, improving SV-COMP reach-safety score from -679 to 438."
   }
 ]

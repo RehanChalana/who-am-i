@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
 import SideBar from "../../components/SideBar";
 import TopBar from "../../components/TopBar";
 import MobileNav from "../../components/MobileNav";
@@ -105,7 +106,7 @@ export default function BlogPost() {
 
                             {/* Markdown content */}
                             <article className="blog-content font-mono">
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
                                     {content}
                                 </ReactMarkdown>
                             </article>
