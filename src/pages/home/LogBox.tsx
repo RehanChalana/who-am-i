@@ -1,7 +1,13 @@
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useState } from "react";
 import Log from "./Log";
 
-const logs = [
+type LogEntry = {
+    type: string;
+    message: string;
+    time?: string;
+};
+
+const logs: LogEntry[] = [
     { type: "OK", message: "Booting portfolio kernel" },
     { type: "INFO", message: "Rehan is on tea break" },
     { type: "OK", message: "portfolio modules reloaded" },
@@ -28,41 +34,35 @@ const logs = [
     { type: "INFO", message: "Pinging coffee servers" }
 ];
 
+const getTime = () => new Date().toLocaleTimeString().substring(0, 8);
+
 export default function LogBox() {
 
-    const time = new Date();
-    const timeFormated = time.toLocaleTimeString().substring(0, 8);
-
-    const [activeLogs, setActiveLogs] = useState<Object[]>([
-        { type: "OK", message: "Booting portfolio kernel", time: timeFormated },
-        { type: "INFO", message: "Rehan is on tea break", time: timeFormated },
-        { type: "OK", message: "portfolio modules reloaded", time: timeFormated },
-        { type: "WARN", message: "Rehan is feeling exhausted", time: timeFormated },
-        { type: "ERROR", message: "Rehan is sleeping", time: timeFormated },
-        { type: "OK", message: "Ready for incoming connections", time: timeFormated },
-        { type: "WARN", message: "Tea level critical", time: timeFormated },
-        { type: "OK", message: "Ready Let's code", time: timeFormated },
-        { type: "INFO", message: "All system's are operational", time: timeFormated },
-        { type: "WARN", message: "Rubber duck debugging initiated", time: timeFormated },
-        { type: "OK", message: "Connected to localhost:3000", time: timeFormated },
-    ])
+    const [activeLogs, setActiveLogs] = useState<LogEntry[]>([
+        { type: "OK", message: "Booting portfolio kernel", time: getTime() },
+        { type: "INFO", message: "Rehan is on tea break", time: getTime() },
+        { type: "OK", message: "portfolio modules reloaded", time: getTime() },
+        { type: "WARN", message: "Rehan is feeling exhausted", time: getTime() },
+        { type: "ERROR", message: "Rehan is sleeping", time: getTime() },
+        { type: "OK", message: "Ready for incoming connections", time: getTime() },
+        { type: "WARN", message: "Tea level critical", time: getTime() },
+        { type: "OK", message: "Ready Let's code", time: getTime() },
+        { type: "INFO", message: "All system's are operational", time: getTime() },
+        { type: "WARN", message: "Rubber duck debugging initiated", time: getTime() },
+        { type: "OK", message: "Connected to localhost:3000", time: getTime() },
+    ]);
 
 
     useEffect(() => {
         const interval = setInterval(() => {
-            const randomLog =
-                logs[Math.floor(Math.random() * logs.length)];
+            const randomLog = logs[Math.floor(Math.random() * logs.length)];
+            const newEntry: LogEntry = { ...randomLog, time: getTime() };
 
-            const time = new Date();
-            const timeFormated = time.toLocaleTimeString().substring(0, 8);
-            randomLog["time"] = timeFormated;
             setActiveLogs((prev) => {
-                const updated = [...prev, randomLog];
-
+                const updated = [...prev, newEntry];
                 if (updated.length > 11) {
                     updated.shift();
                 }
-
                 return updated;
             });
         }, 1000);
@@ -76,7 +76,7 @@ export default function LogBox() {
             <div className="text-green-600 font-semibold text-sm lg:text-base mb-2">&gt; logs.txt</div>
             <div className="flex-1 flex flex-col justify-center gap-0.5">
                 {activeLogs.map((log, index) => (
-                    <Log key={index} time={log["time"]} type={log["type"]} message={log["message"]} />
+                    <Log key={index} time={log.time || ""} type={log.type as "INFO" | "OK" | "WARN" | "ERROR"} message={log.message} />
                 ))}
             </div>
         </div>
