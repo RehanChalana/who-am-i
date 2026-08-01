@@ -35,7 +35,7 @@ export default function BlogList() {
     const allTags = [...new Set(blogs.flatMap((b) => b.tags))];
 
     return (
-        <div className="bg-black h-screen flex">
+        <div className="bg-black h-screen flex page-transition">
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />
             </div>

@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevent white flash between route transitions */
+html, body, #root {
+    background-color: #000;
+    min-height: 100vh;
+}
+
+/* Page transition animation */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.page-transition {
+    animation: pageFadeIn 0.25s ease-out;
+}
+
+/* Blinking cursor for loader */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.animate-blink {
+    animation: blink 0.8s step-end infinite;
+}
+
 /* Custom scrollbar styles */
 * {
     scrollbar-width: thin;

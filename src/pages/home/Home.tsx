@@ -12,7 +12,7 @@ import MySystemBox from './MySystemBox'
 
 export default function Home() {
     return (
-        <div className='h-screen flex bg-black'>
+        <div className='h-screen flex bg-black page-transition'>
             {/* Desktop sidebar - left */}
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />

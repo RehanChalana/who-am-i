@@ -57,7 +57,7 @@ export default function Contact() {
     };
 
     return (
-        <div className="bg-black h-screen flex">
+        <div className="bg-black h-screen flex page-transition">
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />
             </div>

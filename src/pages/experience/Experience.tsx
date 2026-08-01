@@ -43,24 +43,25 @@ const education = {
     period: "Aug. 2023 – Present",
 };
 
-const themeColors: Record<string, { border: string; text: string; bg: string; dot: string }> = {
+const themeColors: Record<string, {
+    text: string; dot: string;
+    cardClass: string;
+}> = {
     blue: {
-        border: "border-blue-600",
         text: "text-blue-400",
-        bg: "bg-blue-500/10",
         dot: "bg-blue-500",
+        cardClass: "border-zinc-800 hover:border-blue-600 hover:shadow-blue-600/10",
     },
     green: {
-        border: "border-green-600",
         text: "text-green-400",
-        bg: "bg-green-500/10",
         dot: "bg-green-500",
+        cardClass: "border-zinc-800 hover:border-green-600 hover:shadow-green-600/10",
     },
 };
 
 export default function Experience() {
     return (
-        <div className="bg-black h-screen flex">
+        <div className="bg-black h-screen flex page-transition">
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />
             </div>
@@ -106,7 +107,7 @@ export default function Experience() {
                                             </div>
 
                                             {/* Card */}
-                                            <div className={`flex-1 border-2 border-zinc-800 hover:${colors.border}
+                                            <div className={`flex-1 border-2 ${colors.cardClass}
                                                 rounded-lg bg-black/70 p-4 sm:p-5 transition-all duration-200
                                                 hover:shadow-lg font-mono group`}
                                             >

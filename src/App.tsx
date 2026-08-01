@@ -1,14 +1,17 @@
+import { lazy, Suspense } from "react"
 import { Route, Routes } from "react-router-dom"
-import Home from "./pages/home/Home"
-import Projects from "./pages/projects/Projects"
-import BlogList from "./pages/blog/BlogList"
-import BlogPost from "./pages/blog/BlogPost"
-import Experience from "./pages/experience/Experience"
-import Contact from "./pages/contact/Contact"
+import PageLoader from "./components/PageLoader"
+
+const Home = lazy(() => import("./pages/home/Home"))
+const Projects = lazy(() => import("./pages/projects/Projects"))
+const BlogList = lazy(() => import("./pages/blog/BlogList"))
+const BlogPost = lazy(() => import("./pages/blog/BlogPost"))
+const Experience = lazy(() => import("./pages/experience/Experience"))
+const Contact = lazy(() => import("./pages/contact/Contact"))
 
 function App() {
   return (
-    <div>
+    <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/projects" element={<Projects/>}/>
@@ -17,7 +20,7 @@ function App() {
         <Route path="/experience" element={<Experience/>}/>
         <Route path="/contact" element={<Contact/>}/>
       </Routes>
-    </div>  
+    </Suspense>
   )
 }
 
