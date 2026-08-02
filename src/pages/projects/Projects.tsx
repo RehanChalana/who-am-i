@@ -4,7 +4,6 @@ import MobileNav from "../../components/MobileNav";
 import spaceBackground from "../../assets/space-background1.png"
 import ProjectCard from "./ProjectCard";
 import { LuBrainCircuit } from "react-icons/lu";
-import projectImg1 from "../../assets/project-1.png"
 import octomanImg from "../../assets/octoman.png"
 import gsocImg from "../../assets/gsoc.jpg"
 import lfxImg from "../../assets/lfx.png"

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react"
 import { Route, Routes } from "react-router-dom"
+import { Analytics } from "@vercel/analytics/react"
 import PageLoader from "./components/PageLoader"
 
 const Home = lazy(() => import("./pages/home/Home"))
@@ -11,16 +12,19 @@ const Contact = lazy(() => import("./pages/contact/Contact"))
 
 function App() {
   return (
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/projects" element={<Projects/>}/>
-        <Route path="/blog" element={<BlogList/>}/>
-        <Route path="/blog/:slug" element={<BlogPost/>}/>
-        <Route path="/experience" element={<Experience/>}/>
-        <Route path="/contact" element={<Contact/>}/>
-      </Routes>
-    </Suspense>
+    <>
+      <Analytics />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/projects" element={<Projects/>}/>
+          <Route path="/blog" element={<BlogList/>}/>
+          <Route path="/blog/:slug" element={<BlogPost/>}/>
+          <Route path="/experience" element={<Experience/>}/>
+          <Route path="/contact" element={<Contact/>}/>
+        </Routes>
+      </Suspense>
+    </>
   )
 }
 
