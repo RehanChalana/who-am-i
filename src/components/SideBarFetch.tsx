@@ -8,7 +8,7 @@ export default function SideBarFetch() {
             <div className="flex px-4 gap-5 text-zinc-500 font-mono">
                 <div className="font-semibold">
                     <div>Os</div>
-                    <div>Kernal</div>
+                    <div>Kernel</div>
                     <div>Uptime</div>
                     <div>Shell</div>
                     <div className="border-b-2 border-green-800">Dev</div>

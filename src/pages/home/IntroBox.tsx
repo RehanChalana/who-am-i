@@ -19,7 +19,7 @@ export default function IntroBox() {
                     <div className="text-green-600">_</div>
                 </div>
                 <div className="flex px-3 sm:px-5 py-2 gap-2 font-semibold text-sm lg:text-base xl:text-lg flex-wrap">
-                    <div className="text-green-600 truncate">Software Enginner</div>
+                    <div className="text-green-600 truncate">Software Engineer</div>
                     <div className="text-zinc-400 hidden xl:block truncate">| Open Source Contributor</div>
                 </div>
                 <div className="text-zinc-500 flex gap-2 text-sm md:text-base pl-3 sm:pl-0">

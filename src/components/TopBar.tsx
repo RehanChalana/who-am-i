@@ -36,7 +36,7 @@ export default function TopBar() {
                         <div>REHAN CHALANA</div>
                         <GoDotFill className="text-green-600" />
                     </div>
-                    <div className="text-zinc-500 font-semibold hidden xl:block">Software Enginner | Open Source Contributor | Linux Administrator</div>
+                    <div className="text-zinc-500 font-semibold hidden xl:block">Software Engineer | Open Source Contributor | Linux Administrator</div>
                 </div>
             </div>
 
