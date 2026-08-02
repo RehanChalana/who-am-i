@@ -49,12 +49,12 @@ export default function BlogPost() {
             </div>
 
             <div
-                className="flex-1 bg-black overflow-auto pb-20 lg:pb-0 bg-space"
+                className="flex-1 bg-black overflow-auto pb-24 lg:pb-0 bg-space"
                 style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
             >
                 <TopBar />
 
-                <div className="px-4 sm:px-8 lg:px-12 py-4 max-w-4xl">
+                <div className="px-4 sm:px-8 lg:px-12 py-4 max-w-4xl mx-auto">
                     {/* Back link */}
                     <Link
                         to="/blog"

@@ -33,6 +33,32 @@ const experiences = [
         ],
         theme: "green",
     },
+    {
+        role: "Linux Foundation Mentorship (CNCF)",
+        company: "Linux Foundation (LFX)",
+        location: "Remote",
+        period: "Aug. 2024 – Dec. 2024",
+        techStack: ["Java", "IntelliJ Platform SDK", "KCL", "Plugin Development"],
+        highlights: [
+            "Selected for the Linux Foundation Mentorship (LFX) under CNCF to contribute to the KCL IntelliJ Plugin.",
+            "Developed and improved IntelliJ plugin features using Java and the IntelliJ Platform SDK.",
+            "Collaborated with maintainers through code reviews, milestone-based development, and production open source workflows.",
+        ],
+        theme: "orange",
+    },
+    {
+        role: "Programming & DSA Lead",
+        company: "Open Source Chandigarh",
+        location: "Chandigarh, India",
+        period: "May 2024 – May 2025",
+        techStack: ["DSA", "Git", "GitHub", "Open Source"],
+        highlights: [
+            "Led the Programming & DSA vertical at Open Source Chandigarh.",
+            "Organized 10+ technical workshops and coding events, mentoring students in DSA, Git/GitHub, and open source development.",
+            "Impacted 2,400+ students through community initiatives and technical sessions.",
+        ],
+        theme: "yellow",
+    },
 ];
 
 const education = {
@@ -57,6 +83,16 @@ const themeColors: Record<string, {
         dot: "bg-green-500",
         cardClass: "border-zinc-800 hover:border-green-600 hover:shadow-green-600/10",
     },
+    orange: {
+        text: "text-orange-400",
+        dot: "bg-orange-500",
+        cardClass: "border-zinc-800 hover:border-orange-600 hover:shadow-orange-600/10",
+    },
+    yellow: {
+        text: "text-yellow-400",
+        dot: "bg-yellow-500",
+        cardClass: "border-zinc-800 hover:border-yellow-600 hover:shadow-yellow-600/10",
+    },
 };
 
 export default function Experience() {
@@ -67,7 +103,7 @@ export default function Experience() {
             </div>
 
             <div
-                className="flex-1 bg-black overflow-auto pb-20 lg:pb-0 bg-space"
+                className="flex-1 bg-black overflow-auto pb-24 lg:pb-0 bg-space"
                 style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
             >
                 <TopBar />
@@ -150,7 +186,7 @@ export default function Experience() {
                                                 <ul className="space-y-2">
                                                     {exp.highlights.map((point, i) => (
                                                         <li key={i} className="flex gap-2 text-sm text-zinc-400 leading-relaxed">
-                                                            <span className="text-green-600 shrink-0 mt-1">▸</span>
+                                                            <span className="text-green-600 shrink-0 mt-0.5">▸</span>
                                                             <span>{point}</span>
                                                         </li>
                                                     ))}

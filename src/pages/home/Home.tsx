@@ -5,14 +5,14 @@ import IntroBox from './IntroBox'
 import LogBox from './LogBox'
 import TechStackBox from './TechStackBox'
 import GitHubHeatMap from './GitHubHeatMap'
-import QuoteBox from './QuoteBox'
+import AboutMeBox from './AboutMeBox'
 import MusicPlayer from './MusicPlayer'
 import MobileNav from '../../components/MobileNav'
 import MySystemBox from './MySystemBox'
 
 export default function Home() {
     return (
-        <div className='h-screen flex bg-black page-transition'>
+        <div className='h-screen flex bg-black page-transition overflow-hidden'>
             {/* Desktop sidebar - left */}
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />
@@ -30,13 +30,13 @@ export default function Home() {
                     {/* Row 1 uses 7/5 split so IntroBox is wider */}
                     <div className='grid gap-2 px-2 pb-2'>
 
-                        {/* Row 1: Intro (wider) + Logs */}
+                        {/* Row 1: Intro (wider) + About Me */}
                         <div className='grid gap-2 grid-cols-1 xl:grid-cols-12'>
                             <div className="xl:col-span-7">
                                 <IntroBox />
                             </div>
                             <div className="xl:col-span-5">
-                                <LogBox />
+                                <AboutMeBox />
                             </div>
                         </div>
 
@@ -46,10 +46,10 @@ export default function Home() {
                             <GitHubHeatMap />
                         </div>
 
-                        {/* Row 3: MySystem + Quote (equal) */}
+                        {/* Row 3: MySystem + Logs (equal) */}
                         <div className='grid gap-2 grid-cols-1 xl:grid-cols-2'>
                             <MySystemBox />
-                            <QuoteBox />
+                            <LogBox />
                         </div>
                     </div>
                 </div>

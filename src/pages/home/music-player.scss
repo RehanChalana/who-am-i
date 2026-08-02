@@ -20,6 +20,11 @@ $rhap_font-family: monospace;
 
 .rhap_volume-controls {
     flex: 0 0 auto;
+    min-width: 120px;
+}
+
+.rhap_volume-bar-area {
+    min-width: 60px;
 }
 
 @media (max-width: 639px) {

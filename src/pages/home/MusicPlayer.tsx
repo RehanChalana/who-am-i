@@ -17,6 +17,7 @@ export default function MusicPlayer() {
                 autoPlay={false}
                 muted={false}
                 loop={true}
+                volume={0.6}
                 customAdditionalControls={[]}
                 className="flex-1 w-full sm:w-auto"
                 customProgressBarSection={[
