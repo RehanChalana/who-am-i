@@ -12,18 +12,18 @@ export default function SideBar() {
     const { pathname } = useLocation();
 
     return (
-        <div className="w-64 h-full border-2 border-green-900 rounded-lg bg-black hidden lg:block">
+        <div className="w-64 h-full border-2 border-green-900 rounded-lg bg-black hidden lg:flex lg:flex-col overflow-hidden">
 
-            <div className="flex pt-6 pr-8 pb-4 justify-around items-center border-b-2 border-green-800">
+            <div className="flex pt-6 pr-8 pb-4 justify-around items-center border-b-2 border-green-800 flex-shrink-0">
                 <BsTerminal className="text-green-600 text-3xl" />
                 <div className="font-mono text-green-500">rc@rehan-dev:~$</div>
             </div>
 
-            <div className="p-4 text-xl text-green-500 font-mono">
+            <div className="p-4 text-xl text-green-500 font-mono flex-shrink-0">
                 NAVIGATION
             </div>
 
-            <div className="p-2 flex flex-col gap-4 border-b-2 border-green-800">
+            <div className="p-2 flex flex-col gap-4 border-b-2 border-green-800 flex-shrink-0">
                 <SideBarTab 
                     icon={TbHome} 
                     label="/home" 
