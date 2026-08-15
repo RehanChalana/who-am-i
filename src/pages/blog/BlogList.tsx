@@ -41,7 +41,7 @@ export default function BlogList() {
             </div>
 
             <div
-                className="flex-1 bg-black overflow-auto pb-24 lg:pb-0 bg-space"
+                className="flex-1 bg-black overflow-auto pb-24 lg:pb-16 bg-space"
                 style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
             >
                 <TopBar />
