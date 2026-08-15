@@ -42,18 +42,50 @@ const socials = [
     },
 ];
 
+type Status = "idle" | "sending" | "sent" | "error" | "ratelimit";
+
 export default function Contact() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
-    const [sent, setSent] = useState(false);
+    const [status, setStatus] = useState<Status>("idle");
+    const [errorMsg, setErrorMsg] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const mailtoLink = `mailto:rehanchalanaprsnl@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
-        window.open(mailtoLink, "_blank");
-        setSent(true);
-        setTimeout(() => setSent(false), 3000);
+        setStatus("sending");
+        setErrorMsg("");
+
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, message }),
+            });
+
+            const data = await res.json();
+
+            if (res.status === 429) {
+                setStatus("ratelimit");
+                setErrorMsg(data.error ?? "Too many requests. Please wait a moment.");
+                return;
+            }
+
+            if (!res.ok) {
+                setStatus("error");
+                setErrorMsg(data.error ?? "Something went wrong. Please try again.");
+                return;
+            }
+
+            setStatus("sent");
+            setName("");
+            setEmail("");
+            setMessage("");
+            setTimeout(() => setStatus("idle"), 4000);
+        } catch {
+            setStatus("error");
+            setErrorMsg("Network error. Please check your connection.");
+        }
     };
 
     return (
@@ -139,13 +171,28 @@ export default function Contact() {
 
                                 <button
                                     type="submit"
+                                    disabled={status === "sending" || status === "sent"}
                                     className="w-full border-2 border-green-700 text-green-500 font-semibold
                                         py-2.5 rounded-lg text-sm
                                         hover:bg-green-600 hover:text-black hover:border-green-600
-                                        transition-all duration-200 ease-in-out"
+                                        transition-all duration-200 ease-in-out
+                                        disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    {sent ? "✓ Opening mail client..." : "> send --message"}
+                                    {status === "sending" && "> sending..."}
+                                    {status === "sent" && "✓ message delivered"}
+                                    {(status === "idle" || status === "error" || status === "ratelimit") && "> send --message"}
                                 </button>
+
+                                {status === "sent" && (
+                                    <p className="text-green-500 text-xs text-center">
+                                        ✓ Got it! I'll get back to you soon.
+                                    </p>
+                                )}
+                                {(status === "error" || status === "ratelimit") && (
+                                    <p className="text-red-400 text-xs text-center">
+                                        ✗ {errorMsg}
+                                    </p>
+                                )}
                             </form>
                         </div>
 
