@@ -72,9 +72,9 @@ export default function LogBox() {
 
 
     return (
-        <div className="py-4 px-4 font-mono border-2 border-green-600 bg-black/70 rounded-lg min-w-0 overflow-hidden flex flex-col h-full">
-            <div className="text-green-600 font-semibold text-sm lg:text-base mb-2">&gt; logs.txt</div>
-            <div className="flex-1 flex flex-col justify-center gap-0.5">
+        <div className="@container py-3 px-3 @2xl:py-4 @2xl:px-4 font-mono border-2 border-green-600 bg-black/70 rounded-lg min-w-0 overflow-hidden flex flex-col h-full">
+            <div className="text-green-600 font-semibold text-sm @[440px]:text-base @[560px]:text-lg mb-2">&gt; logs.txt</div>
+            <div className="flex-1 flex flex-col justify-center gap-0.5 @[560px]:gap-1">
                 {activeLogs.map((log, index) => (
                     <Log key={index} time={log.time || ""} type={log.type as "INFO" | "OK" | "WARN" | "ERROR"} message={log.message} />
                 ))}

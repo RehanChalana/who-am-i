@@ -97,13 +97,13 @@ const themeColors: Record<string, {
 
 export default function Experience() {
     return (
-        <div className="bg-black h-screen flex page-transition">
+        <div className="bg-black h-dvh flex page-transition">
             <div className="hidden lg:block p-2 pr-0">
                 <SideBar />
             </div>
 
             <div
-                className="flex-1 bg-black overflow-auto pb-24 lg:pb-16 bg-space"
+                className="flex-1 bg-black overflow-auto pb-32 lg:pb-16 bg-space"
                 style={{ '--space-bg': `url(${spaceBackground})` } as React.CSSProperties}
             >
                 <TopBar />

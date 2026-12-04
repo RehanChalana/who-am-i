@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-const aboutItems = [
-    { emoji: "🧙", text: "Hogwarts acceptance letter: still pending." },
-    { emoji: "🐧", text: "Linux is home." },
-    { emoji: "☄️", text: "Co-discovered Main Belt asteroid 2023 RO59." },
-    { emoji: "🍵", text: "Tea > Coffee." },
-    { emoji: "🎮", text: "Gaming is my reset button." },
-];
+const githubUrl = "https://github.com/RehanChalana";
+const linkedInUrl = "https://www.linkedin.com/in/rehan-chalana/";
 
 function TypingHeader() {
-    const fullText = "~$ cat ~/about_me";
+    const fullText = "whoami --brief";
     const [displayed, setDisplayed] = useState("");
     const [done, setDone] = useState(false);
 
@@ -27,7 +23,7 @@ function TypingHeader() {
     }, []);
 
     return (
-        <div className="text-sm lg:text-base flex items-center gap-1.5 mb-2">
+        <div className="text-sm @2xl:text-base flex items-center gap-1.5 mb-3">
             <span className="text-green-600">&gt;</span>
             <span className="text-green-600">{displayed}</span>
             <span className={`text-green-500 ${done ? "animate-blink" : ""}`}>█</span>
@@ -37,29 +33,44 @@ function TypingHeader() {
 
 export default function AboutMeBox() {
     return (
-        <div className="border-2 border-green-600 bg-black/60 font-mono text-zinc-300 rounded-lg p-3 sm:p-4 min-w-0 flex flex-col h-full">
+        <div className="@container border-2 border-green-600 bg-black/60 font-mono text-zinc-300 rounded-lg p-3 @2xl:p-4 min-w-0 flex flex-col h-full">
             <TypingHeader />
 
-            <div className="flex-1 flex flex-col justify-center gap-1.5">
-                {aboutItems.map((item) => (
-                    <div
-                        key={item.text}
-                        className="flex items-center gap-2.5 px-2.5 py-2 rounded border border-zinc-800/80
-                            hover:border-green-500/60 hover:shadow-green-500/10
-                            hover:-translate-y-0.5 hover:shadow-md
-                            transition-all duration-200 ease-in-out cursor-default group"
-                    >
-                        <span className="text-xl shrink-0 w-6 flex justify-center
-                            group-hover:scale-110 transition-transform duration-200">
-                            {item.emoji}
-                        </span>
-                        <span className="text-sm sm:text-base leading-snug text-zinc-400
-                            transition-colors duration-200">
-                            {item.text}
-                        </span>
-                    </div>
-                ))}
-            </div>
+            <p className="text-sm @2xl:text-base leading-relaxed text-zinc-400">
+                Software engineer in India. I build backend systems and low-level tools.
+            </p>
+
+            <dl className="mt-4 flex-1 grid grid-cols-[auto_auto_1fr] content-center gap-x-2 gap-y-2 text-sm @2xl:text-base">
+                <dt className="text-green-600 font-semibold">currently</dt>
+                <dd className="text-zinc-600">~</dd>
+                <dd className="text-zinc-300 min-w-0">SWE intern @ Nielsen</dd>
+
+                <dt className="text-green-600 font-semibold">previously</dt>
+                <dd className="text-zinc-600">~</dd>
+                <dd className="text-zinc-300 min-w-0">GSoC '25 @ The JPF Team · LFX '24 @ CNCF</dd>
+
+                <dt className="text-green-600 font-semibold">education</dt>
+                <dd className="text-zinc-600">~</dd>
+                <dd className="text-zinc-300 min-w-0">B.E. CSE, Chitkara University</dd>
+
+                <dt className="text-green-600 font-semibold">elsewhere</dt>
+                <dd className="text-zinc-600">~</dd>
+                <dd className="flex flex-wrap gap-x-2 gap-y-1 min-w-0">
+                    <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="text-green-500 hover:text-green-400 underline underline-offset-2">github</a>
+                    <span className="text-zinc-700">·</span>
+                    <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className="text-green-500 hover:text-green-400 underline underline-offset-2">linkedin</a>
+                    <span className="text-zinc-700">·</span>
+                    <Link to="/blog" className="text-green-500 hover:text-green-400 underline underline-offset-2">blog</Link>
+                    <span className="text-zinc-700">·</span>
+                    <a href="/resume.pdf" download className="text-green-500 hover:text-green-400 underline underline-offset-2">resume</a>
+                </dd>
+
+                <dt className="text-green-600 font-semibold">fun fact</dt>
+                <dd className="text-zinc-600">~</dd>
+                <dd className="text-zinc-400 min-w-0">
+                    The Room of Requirement is just a well-configured Linux setup.
+                </dd>
+            </dl>
         </div>
     );
 }

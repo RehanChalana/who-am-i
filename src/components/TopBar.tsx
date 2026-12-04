@@ -19,7 +19,6 @@ export default function TopBar() {
     useEffect(() => {
         const intervalId = setInterval(() => {
             setTime(new Date());
-            console.log(time.toLocaleTimeString())
         }, 1000)
 
         return () => clearInterval(intervalId)
@@ -27,26 +26,30 @@ export default function TopBar() {
     }, [])
 
     return (
-        <div className="p-4 flex font-mono items-center justify-between ">
-            <div className="flex items-center flex-1 py-1">
-                <img src={pfp} className="size-16 rounded-full"></img>
+        <div className="p-3 @2xl:p-4 flex font-mono items-center justify-between gap-3 @container">
+            <div className="flex items-center gap-2 @2xl:gap-3 min-w-0 flex-1 py-1">
+                <img src={pfp} alt="Rehan Chalana" className="size-12 @xl:size-16 rounded-full shrink-0"></img>
 
-                <div className="px-2">
-                    <div className="text-xl font-semibold text-zinc-300 flex gap-1 items-center">
-                        <div>REHAN CHALANA</div>
-                        <GoDotFill className="text-green-600" />
+                <div className="min-w-0">
+                    <div className="text-base @xl:text-xl font-semibold text-zinc-300 flex gap-1 items-center">
+                        <span className="truncate">REHAN CHALANA</span>
+                        <GoDotFill className="text-green-600 shrink-0" />
                     </div>
-                    <div className="text-zinc-500 font-semibold hidden xl:block">Software Engineer | Open Source Contributor | Linux Administrator</div>
+                    <div className="text-zinc-500 font-semibold text-sm hidden @3xl:block truncate">
+                        Software Engineer | Open Source Contributor | Linux Administrator
+                    </div>
                 </div>
             </div>
 
-            <div className=" flex p-2 gap-5 hidden md:flex">
-                <TopBarIcon url={githubUrl} icon={FaGithub} />
-                <TopBarIcon url={linkedInUrl} icon={FaLinkedin} />
-                <TopBarIcon url={leetcodeUrl} icon={SiLeetcode} />
-                <TopBarIcon url={mailUrl} icon={IoMdMail} />
+            <div className="flex items-center gap-2 @2xl:gap-3 shrink-0">
+                <div className="hidden @lg:flex gap-2 @2xl:gap-4">
+                    <TopBarIcon url={githubUrl} icon={FaGithub} />
+                    <TopBarIcon url={linkedInUrl} icon={FaLinkedin} />
+                    <TopBarIcon url={leetcodeUrl} icon={SiLeetcode} />
+                    <TopBarIcon url={mailUrl} icon={IoMdMail} />
+                </div>
 
-                <div className="ml-6 border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-base font-semibold bg-black/50">
+                <div className="hidden @5xl:block border-2 border-green-800 px-3 py-2 rounded-lg text-green-600 text-sm @2xl:text-base font-semibold bg-black/50 whitespace-nowrap">
                     IST {time.toLocaleTimeString()}
                 </div>
             </div>

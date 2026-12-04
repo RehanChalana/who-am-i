@@ -26,18 +26,8 @@ function App() {
         </Routes>
       </Suspense>
 
-      {/*
-        Persistent music player.
-        - Mobile: sits just above the MobileNav (bottom-16), full width.
-        - Desktop (lg+): sits at the very bottom, offset to the right of the sidebar.
-          The sidebar wrapper is "p-2 pr-0" + "w-64" = 8px + 256px = 264px left offset.
-      */}
-      <div
-        className="fixed bottom-16 left-0 right-0 z-40 p-2 bg-black border-t border-green-900/50
-                   lg:bottom-0 lg:left-[264px]"
-      >
-        <MusicPlayer />
-      </div>
+      {/* Persistent, collapsible mini player */}
+      <MusicPlayer />
     </>
   )
 }
