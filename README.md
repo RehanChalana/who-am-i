@@ -4,6 +4,15 @@ A space-themed, terminal-inspired developer portfolio built with React, TypeScri
 
 **Live site:** [rehan-chalana.vercel.app](https://rehan-chalana.vercel.app)
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/desktop.jpg" alt="Desktop dashboard" width="760" /></td>
+    <td><img src="docs/screenshots/mobile.jpg" alt="Mobile portfolio" width="220" /></td>
+  </tr>
+</table>
+
 ## Features
 
 - Responsive terminal/space dashboard with container-query layouts
