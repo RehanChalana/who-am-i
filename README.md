@@ -1,17 +1,49 @@
+<div align="center">
+
 # Rehan Chalana — Portfolio
 
-A space-themed, terminal-inspired developer portfolio built with React, TypeScript, Vite, and Tailwind CSS. It presents a desktop-like dashboard with projects, writing, experience, contact, GitHub activity, and a draggable music player.
+**A space-themed, terminal-inspired developer portfolio.**
 
-**Live site:** [rehan-chalana.vercel.app](https://rehan-chalana.vercel.app)
+React 19 · TypeScript · Vite 8 · Tailwind CSS
+
+[![Live site](https://img.shields.io/badge/live-rehan--chalana.vercel.app-16a34a?style=for-the-badge&logo=vercel&logoColor=white)](https://rehan-chalana.vercel.app)
+[![GitHub stars](https://img.shields.io/github/stars/RehanChalana/who-am-i?style=for-the-badge&logo=github&color=16a34a)](https://github.com/RehanChalana/who-am-i/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge)](./LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-16a34a?style=for-the-badge&logo=git&logoColor=white)](#contributing)
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+
+[**Live site**](https://rehan-chalana.vercel.app) · [**Report a bug**](https://github.com/RehanChalana/who-am-i/issues) · [**Request a feature**](https://github.com/RehanChalana/who-am-i/issues)
+
+</div>
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td><img src="docs/screenshots/desktop.jpg" alt="Desktop dashboard" width="760" /></td>
-    <td><img src="docs/screenshots/mobile.jpg" alt="Mobile portfolio" width="220" /></td>
-  </tr>
-</table>
+![Desktop dashboard](docs/screenshots/desktop.jpg)
+
+## Table of contents
+
+- [About](#about)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Editing content](#editing-content)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
+
+## About
+
+This is my personal portfolio: a desktop-like dashboard with a terminal aesthetic, set against a space background. It brings together my projects, writing, experience, contact details, GitHub activity, and a draggable music player in a single responsive interface.
+
+The layout is built with container queries so the same components reflow cleanly from a phone to an ultrawide monitor. Everything is statically built with Vite, with a single serverless function for the contact form.
 
 ## Features
 
@@ -21,17 +53,20 @@ A space-themed, terminal-inspired developer portfolio built with React, TypeScri
 - GitHub contribution heatmap that adapts to the available card width
 - Draggable, collapsible terminal-style music player
 - Route-level code splitting, page transitions, and a space-themed background
+- Lightweight, dependency-minimal setup with no UI framework
 
 ## Tech stack
 
-- **Framework:** React 19 + TypeScript
-- **Build:** Vite 8
-- **Styling:** Tailwind CSS 3.4 + `@tailwindcss/container-queries`
-- **Routing:** React Router 7
-- **Content:** React Markdown, remark-gfm, rehype-raw
-- **UI:** react-icons, tech-stack-icons, react-github-calendar
-- **Backend:** Vercel serverless function (`api/contact.ts`)
-- **Analytics:** Vercel Analytics
+| Layer | Technology |
+| --- | --- |
+| Framework | React 19 + TypeScript |
+| Build | Vite 8 |
+| Styling | Tailwind CSS 3.4 + `@tailwindcss/container-queries` |
+| Routing | React Router 7 |
+| Content | React Markdown, remark-gfm, rehype-raw |
+| UI | react-icons, tech-stack-icons, react-github-calendar |
+| Backend | Vercel serverless function (`api/contact.ts`) |
+| Analytics | Vercel Analytics |
 
 ## Getting started
 
@@ -43,6 +78,8 @@ A space-themed, terminal-inspired developer portfolio built with React, TypeScri
 ### Run locally
 
 ```bash
+git clone https://github.com/RehanChalana/who-am-i.git
+cd who-am-i
 npm install
 npm run dev
 ```
@@ -111,7 +148,7 @@ vercel.json              Vercel build + SPA/API rewrites
 tailwind.config.js       Tailwind configuration
 ```
 
-## Content
+## Editing content
 
 ### Blog
 
@@ -141,6 +178,25 @@ This project is set up for **Vercel**:
 
 `vercel.json` handles the SPA fallback and API routing.
 
+## Contributing
+
+Issues and pull requests are welcome. If this project helped you, a star is appreciated — it helps others find it.
+
+For larger changes, open an issue first so the approach can be discussed. Please keep the existing terminal/space visual language, and run `npm run build` and `npm run lint` before opening a PR.
+
+```bash
+git checkout -b feat/your-feature
+npm install
+npm run dev
+npm run build && npm run lint
+```
+
+## Security
+
+- Keep `.env.local` private and rotate the Discord webhook if it is ever exposed.
+- The contact endpoint validates required fields but does not include authentication; keep rate limits in mind if you adapt it.
+- Please report security issues privately rather than opening a public issue.
+
 ## License
 
 The source code is licensed under the **MIT License** — see [LICENSE](./LICENSE).
@@ -155,11 +211,10 @@ This repository contains visual and audio assets that are **not** covered by the
 - The decorative artwork and project screenshots in `src/assets/` belong to the original portfolio. Confirm you have redistribution rights before reusing them.
 - The GitHub contribution data is fetched from GitHub at runtime.
 
-## Contributing
+---
 
-Issues and pull requests are welcome. For larger changes, open an issue first so the approach can be discussed. Please keep the existing terminal/space visual language and run `npm run build` and `npm run lint` before opening a PR.
+<div align="center">
 
-## Security
+Built with React, TypeScript, and a Linux terminal mindset.
 
-- Keep `.env.local` private and rotate the Discord webhook if it is ever exposed.
-- The contact endpoint validates required fields but does not include authentication; keep rate limits in mind if you adapt it.
+</div>
